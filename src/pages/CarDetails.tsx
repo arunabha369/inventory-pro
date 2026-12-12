@@ -330,8 +330,8 @@ export const CarDetails: React.FC = () => {
       case 'available': return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
       case 'upcoming': return 'bg-blue-500/15 text-blue-400 border-blue-500/30';
       case 'reserved': return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
-      case 'sold': return 'bg-slate-500/15 text-text-secondary border-border-custom';
-      default: return 'bg-secondary-bg text-text-primary border-border-custom';
+      case 'sold': return 'bg-slate-500/15 text-text-secondary border-slate-700';
+      default: return 'bg-slate-900 text-text-primary border-slate-800';
     }
   };
 
@@ -340,7 +340,7 @@ export const CarDetails: React.FC = () => {
       case 'Available': return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
       case 'Reserved': return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
       case 'Sold': return 'bg-purple-500/15 text-purple-400 border-purple-500/30';
-      default: return 'bg-secondary-bg text-text-primary border-border-custom';
+      default: return 'bg-slate-900 text-text-primary border-slate-800';
     }
   };
 
@@ -421,7 +421,7 @@ export const CarDetails: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/cars')}
-            className="p-2.5 bg-card-bg hover:bg-secondary-bg border border-border-custom text-text-secondary hover:text-text-primary rounded-xl transition-all cursor-pointer"
+            className="p-2.5 bg-secondary-bg hover:bg-slate-800 border border-border-custom text-text-secondary hover:text-text-primary rounded-xl transition-all cursor-pointer"
             title="Back to Catalog"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -477,13 +477,13 @@ export const CarDetails: React.FC = () => {
 
       {/* Stock Summary Dashboard */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="bg-card-bg border-border-custom hover:border-primary-accent/40 transition-all hover:shadow-lg">
+        <Card className="bg-card-bg border-border-custom hover:border-slate-700 transition-all hover:shadow-lg">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
               <span className="text-[10px] font-extrabold uppercase text-text-secondary tracking-wider block">Total Stock</span>
               <span className="text-2xl font-black text-text-primary mt-1 block">{car.stock_quantity || 0} <span className="text-xs font-semibold text-text-secondary">units</span></span>
             </div>
-            <div className="h-10 w-10 bg-secondary-bg border border-border-custom text-text-secondary rounded-xl flex items-center justify-center">
+            <div className="h-10 w-10 bg-slate-800/60 border border-slate-700 text-slate-300 rounded-xl flex items-center justify-center">
               <Boxes className="h-5 w-5" />
             </div>
           </CardContent>
@@ -532,7 +532,7 @@ export const CarDetails: React.FC = () => {
         {/* Left Column: Image Viewer & Tabs */}
         <div className="lg:col-span-2 space-y-6">
           {/* Main Cover Image Showcase */}
-          <Card className="glass-panel overflow-hidden border-border-custom rounded-2xl relative aspect-video flex items-center justify-center bg-secondary-bg shadow-xl group">
+          <Card className="glass-panel overflow-hidden border-border-custom rounded-2xl relative aspect-video flex items-center justify-center bg-slate-950 shadow-xl group">
             {activeImgUrl ? (
               <>
                 <img
@@ -694,7 +694,7 @@ export const CarDetails: React.FC = () => {
                   className={`flex items-center gap-2 py-3 px-4 border-b-2 text-xs font-bold transition-all cursor-pointer outline-none whitespace-nowrap
                     ${isSelected 
                       ? 'border-primary-accent text-primary-accent bg-primary-accent/5' 
-                      : 'border-transparent text-text-secondary hover:text-text-primary hover:bg-secondary-bg/70'
+                      : 'border-transparent text-text-secondary hover:text-text-primary hover:bg-slate-800/40'
                     }
                   `}
                 >
@@ -793,7 +793,7 @@ export const CarDetails: React.FC = () => {
                     {images.map((img, index) => {
                       const isCover = index === 0;
                       return (
-                        <div key={img.id} className="relative group border border-border-custom rounded-xl overflow-hidden bg-secondary-bg aspect-video flex items-center justify-center">
+                        <div key={img.id} className="relative group border border-border-custom rounded-xl overflow-hidden bg-slate-950 aspect-video flex items-center justify-center">
                           <img src={img.image_url} alt="Gallery" className="h-full w-full object-cover" />
                           
                           {isCover && (
@@ -851,7 +851,7 @@ export const CarDetails: React.FC = () => {
                       placeholder="Search chassis number or assigned client..."
                       value={chassisSearch}
                       onChange={e => setChassisSearch(e.target.value)}
-                      className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl pl-10 pr-4 py-2 text-text-primary outline-none focus:border-primary-accent/40 transition-colors"
+                      className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl pl-10 pr-4 py-2 text-text-primary outline-none focus:border-slate-700 transition-colors"
                     />
                   </div>
                   <Button
@@ -878,7 +878,7 @@ export const CarDetails: React.FC = () => {
                       <tbody className="divide-y divide-border-custom">
                         {filteredChassis.length > 0 ? (
                           filteredChassis.map(ch => (
-                            <tr key={ch.id} className="hover:bg-secondary-bg/70">
+                            <tr key={ch.id} className="hover:bg-slate-900/40">
                               <td className="py-3 px-4 font-mono font-bold text-text-primary">{ch.chassis_number}</td>
                               <td className="py-3 px-4">
                                 <span className={`text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${getChassisStatusColor(ch.status)}`}>
@@ -901,7 +901,7 @@ export const CarDetails: React.FC = () => {
                               <td className="py-3 px-4 text-right space-x-1">
                                 <button
                                   onClick={() => openEditChassis(ch)}
-                                  className="p-1.5 hover:bg-secondary-bg rounded-lg text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
+                                  className="p-1.5 hover:bg-slate-800 rounded-lg text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
                                 >
                                   <Edit className="h-3.5 w-3.5" />
                                 </button>
@@ -962,7 +962,7 @@ export const CarDetails: React.FC = () => {
                         stockHistory.map((item: any) => {
                           const qty = item.quantity ?? item.change_amount ?? 0;
                           return (
-                            <tr key={item.id} className="hover:bg-secondary-bg/70">
+                            <tr key={item.id} className="hover:bg-slate-900/40">
                               <td className="py-3 px-4 font-semibold text-text-primary">
                                 {new Date(item.created_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
                               </td>
@@ -1266,7 +1266,7 @@ export const CarDetails: React.FC = () => {
               </CardTitle>
               <button 
                 onClick={() => setIsStockModalOpen(false)} 
-                className="text-text-secondary hover:text-text-primary p-1 hover:bg-secondary-bg rounded-lg cursor-pointer"
+                className="text-text-secondary hover:text-text-primary p-1 hover:bg-slate-800 rounded-lg cursor-pointer"
               >
                 <X className="h-4.5 w-4.5" />
               </button>
@@ -1282,7 +1282,7 @@ export const CarDetails: React.FC = () => {
                   className={`w-full bg-secondary-bg text-xs border rounded-xl p-3 text-text-primary outline-none transition-all ${
                     stockModalType === 'decrease' && stockQty > (car.available_stock || 0)
                       ? 'border-danger'
-                      : 'border-border-custom focus:border-primary-accent/40'
+                      : 'border-border-custom focus:border-slate-700'
                   }`}
                 />
                 {stockModalType === 'decrease' && (
@@ -1302,7 +1302,7 @@ export const CarDetails: React.FC = () => {
                 <select
                   value={stockReason}
                   onChange={e => setStockReason(e.target.value as any)}
-                  className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl p-3 text-text-primary outline-none focus:border-primary-accent/40 cursor-pointer"
+                  className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl p-3 text-text-primary outline-none focus:border-slate-700 cursor-pointer"
                 >
                   {stockModalType === 'increase' ? (
                     <>
@@ -1333,7 +1333,7 @@ export const CarDetails: React.FC = () => {
                   value={stockNotes}
                   onChange={e => setStockNotes(e.target.value)}
                   rows={3}
-                  className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl p-3 text-text-primary outline-none focus:border-primary-accent/40 resize-none"
+                  className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl p-3 text-text-primary outline-none focus:border-slate-700 resize-none"
                 />
               </div>
             </CardContent>
@@ -1369,7 +1369,7 @@ export const CarDetails: React.FC = () => {
               </CardTitle>
               <button 
                 onClick={() => setIsChassisModalOpen(false)} 
-                className="text-text-secondary hover:text-text-primary p-1 hover:bg-secondary-bg rounded-lg cursor-pointer"
+                className="text-text-secondary hover:text-text-primary p-1 hover:bg-slate-800 rounded-lg cursor-pointer"
               >
                 <X className="h-4.5 w-4.5" />
               </button>
@@ -1382,7 +1382,7 @@ export const CarDetails: React.FC = () => {
                   placeholder="Enter unique chassis/VIN code..."
                   value={chassisNum}
                   onChange={e => setChassisNum(e.target.value.toUpperCase())}
-                  className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl p-3 text-text-primary outline-none focus:border-primary-accent/40 font-mono"
+                  className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl p-3 text-text-primary outline-none focus:border-slate-700 font-mono"
                 />
               </div>
 
@@ -1391,7 +1391,7 @@ export const CarDetails: React.FC = () => {
                 <select
                   value={chassisStatus}
                   onChange={e => setChassisStatus(e.target.value as ChassisStatus)}
-                  className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl p-3 text-text-primary outline-none focus:border-primary-accent/40 cursor-pointer"
+                  className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl p-3 text-text-primary outline-none focus:border-slate-700 cursor-pointer"
                 >
                   <option value="Available">Available (Unsold)</option>
                   <option value="Reserved">Reserved (Booked/CRM)</option>
@@ -1404,7 +1404,7 @@ export const CarDetails: React.FC = () => {
                 <select
                   value={chassisClientId}
                   onChange={e => setChassisClientId(e.target.value)}
-                  className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl p-3 text-text-primary outline-none focus:border-primary-accent/40 cursor-pointer"
+                  className="w-full bg-secondary-bg text-xs border border-border-custom rounded-xl p-3 text-text-primary outline-none focus:border-slate-700 cursor-pointer"
                 >
                   <option value="">No Customer Assigned</option>
                   {clients.map(cl => (

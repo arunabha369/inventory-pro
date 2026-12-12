@@ -127,7 +127,7 @@ export const PartsBillFormModal: React.FC<PartsBillFormModalProps> = ({ client, 
           <button
             onClick={onClose}
             aria-label="Close"
-            className="p-1 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+            className="p-1 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>

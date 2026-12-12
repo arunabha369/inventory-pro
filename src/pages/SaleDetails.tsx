@@ -175,7 +175,7 @@ export const SaleDetails: React.FC = () => {
         );
       case 'Cancelled':
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-secondary-bg text-slate-400 border border-border-custom">
+          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
             <X className="h-4 w-4" /> Cancelled Sale
           </span>
         );
@@ -215,7 +215,7 @@ export const SaleDetails: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/accounts')}
-            className="p-2 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-xl transition-colors cursor-pointer border border-border-custom"
+            className="p-2 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-xl transition-colors cursor-pointer border border-border-custom"
             title="Back to Accounts"
           >
             <ArrowLeft className="h-5 w-5" />
@@ -236,7 +236,7 @@ export const SaleDetails: React.FC = () => {
           <Button
             variant="secondary"
             onClick={() => setIsInvoiceModalOpen(true)}
-            className="font-bold text-xs cursor-pointer border border-border-custom hover:bg-secondary-bg"
+            className="font-bold text-xs cursor-pointer border border-border-custom hover:bg-slate-800"
             leftIcon={<FileText className="h-4 w-4 text-primary-accent" />}
           >
             Invoice PDF / Print
@@ -252,7 +252,7 @@ export const SaleDetails: React.FC = () => {
                 setTermsNotes(sale.notes || '');
                 setIsTermsModalOpen(true);
               }}
-              className="font-bold text-xs cursor-pointer border border-border-custom hover:bg-secondary-bg"
+              className="font-bold text-xs cursor-pointer border border-border-custom hover:bg-slate-800"
               leftIcon={<Pencil className="h-4 w-4 text-primary-accent" />}
             >
               Edit Price / Due Date
@@ -437,7 +437,7 @@ export const SaleDetails: React.FC = () => {
             <tbody className="divide-y divide-border-custom/50">
               {sale.payments && sale.payments.length > 0 ? (
                 sale.payments.map(payment => (
-                  <tr key={payment.id} className="hover:bg-secondary-bg/70 transition-colors">
+                  <tr key={payment.id} className="hover:bg-slate-900/40 transition-colors">
                     <td className="py-3 px-4 font-mono font-bold text-emerald-400">
                       {payment.receipt_number}
                     </td>
@@ -464,7 +464,7 @@ export const SaleDetails: React.FC = () => {
                     <td className="py-3 px-4 text-right space-x-1">
                       <button
                         onClick={() => setSelectedReceiptPayment(payment)}
-                        className="p-1.5 hover:bg-secondary-bg text-emerald-400 rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1 font-bold text-[10px]"
+                        className="p-1.5 hover:bg-slate-800 text-emerald-400 rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1 font-bold text-[10px]"
                         title="Download / Print Payment Receipt PDF"
                       >
                         <Printer className="h-3.5 w-3.5" />
@@ -512,7 +512,7 @@ export const SaleDetails: React.FC = () => {
               </div>
               <button
                 onClick={() => setIsPaymentModalOpen(false)}
-                className="p-1 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+                className="p-1 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -658,7 +658,7 @@ export const SaleDetails: React.FC = () => {
               </div>
               <button
                 onClick={() => setIsTermsModalOpen(false)}
-                className="p-1 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+                className="p-1 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

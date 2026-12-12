@@ -25,19 +25,19 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     // Style configurations based on theme
-    const baseStyles = 'inline-flex items-center justify-center rounded-xl font-semibold transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 cursor-pointer';
+    const baseStyles = 'inline-flex items-center justify-center rounded-xl font-medium transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 cursor-pointer';
     
     const variants = {
-      primary: 'brand-gradient text-white shadow-lg shadow-primary-accent/25 hover:brightness-110 hover:shadow-primary-accent/40 focus-visible:ring-primary-accent',
-      secondary: 'bg-card-bg text-text-primary border border-border-custom shadow-sm hover:bg-secondary-bg hover:border-primary-accent/40 focus-visible:ring-primary-accent',
-      danger: 'bg-danger text-white hover:brightness-110 shadow-md shadow-danger/20 focus-visible:ring-danger',
-      outline: 'bg-transparent text-text-primary border border-border-custom hover:bg-secondary-bg hover:border-primary-accent/40 focus-visible:ring-primary-accent',
-      ghost: 'bg-transparent text-text-secondary hover:bg-secondary-bg hover:text-text-primary focus-visible:ring-primary-accent',
+      primary: 'bg-primary-accent text-white hover:bg-blue-600 shadow-md shadow-blue-500/10 focus-visible:ring-blue-500',
+      secondary: 'bg-card-bg text-text-primary border border-border-custom hover:bg-slate-700 hover:border-slate-500 focus-visible:ring-slate-500',
+      danger: 'bg-danger text-white hover:bg-red-600 shadow-md shadow-red-500/10 focus-visible:ring-red-500',
+      outline: 'bg-transparent text-text-primary border border-border-custom hover:bg-slate-800 hover:border-slate-500 focus-visible:ring-slate-500',
+      ghost: 'bg-transparent text-text-secondary hover:bg-slate-800 hover:text-text-primary focus-visible:ring-slate-500',
     };
 
     const sizes = {
       sm: 'h-9 px-3 text-xs gap-1.5',
-      md: 'h-10 px-4 text-sm gap-2',
+      md: 'h-11 px-5 text-sm gap-2',
       lg: 'h-13 px-7 text-base gap-2.5',
     };
 

@@ -321,8 +321,8 @@ export const Cars: React.FC = () => {
       case 'available': return <span className={`${base} bg-green-500/10 text-success border-green-500/20`}>Available</span>;
       case 'upcoming': return <span className={`${base} bg-blue-500/10 text-blue-400 border-blue-500/20`}>Upcoming</span>;
       case 'reserved': return <span className={`${base} bg-warning/10 text-warning border-warning/20`}>Reserved</span>;
-      case 'sold': return <span className={`${base} bg-slate-500/10 text-text-secondary border-border-custom`}>Sold</span>;
-      default: return <span className={`${base} bg-secondary-bg border-border-custom text-text-primary`}>{status}</span>;
+      case 'sold': return <span className={`${base} bg-slate-500/10 text-text-secondary border-slate-700`}>Sold</span>;
+      default: return <span className={`${base} bg-slate-900 border-slate-800 text-text-primary`}>{status}</span>;
     }
   };
 
@@ -362,7 +362,7 @@ export const Cars: React.FC = () => {
           <Button
             variant="ghost"
             size="sm"
-            className="p-2 h-9 w-9 hover:bg-secondary-bg text-text-secondary hover:text-text-primary"
+            className="p-2 h-9 w-9 hover:bg-slate-800 text-text-secondary hover:text-text-primary"
             onClick={() => refetch()}
           >
             <RefreshCw className="h-4 w-4" />
@@ -392,7 +392,7 @@ export const Cars: React.FC = () => {
           <span className="text-[9px] font-bold uppercase text-purple-400 tracking-wider">Sold Stock</span>
           <span className="text-lg font-black text-purple-400">{dashboardStats.sold} units</span>
         </div>
-        <div className="flex flex-col justify-between h-14 p-1 border-l border-border-custom pl-3">
+        <div className="flex flex-col justify-between h-14 p-1 border-l border-slate-800/80 pl-3">
           <span className="text-[9px] font-bold uppercase text-amber-500 tracking-wider">Low Stock</span>
           <span className="text-lg font-black text-amber-500">{dashboardStats.lowStock} models</span>
         </div>
@@ -504,7 +504,7 @@ export const Cars: React.FC = () => {
                 <button
                   key={st}
                   onClick={() => handleBulkStatusChange(st)}
-                  className="px-2 py-1 text-[9px] font-extrabold uppercase rounded hover:bg-secondary-bg text-text-primary cursor-pointer"
+                  className="px-2 py-1 text-[9px] font-extrabold uppercase rounded hover:bg-slate-800 text-text-primary cursor-pointer"
                 >
                   {st}
                 </button>
@@ -679,18 +679,18 @@ export const Cars: React.FC = () => {
         // Loading skeletons
         viewMode === 'table' ? (
           <div className="border border-border-custom bg-card-bg rounded-2xl overflow-hidden p-6 space-y-4 animate-pulse">
-            <div className="h-6 bg-secondary-bg rounded w-1/4 mb-4" />
+            <div className="h-6 bg-slate-800 rounded w-1/4 mb-4" />
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="h-12 bg-secondary-bg rounded-xl" />
+              <div key={i} className="h-12 bg-slate-800/40 rounded-xl" />
             ))}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(6)].map((_, i) => (
               <div key={i} className="h-[280px] bg-card-bg border border-border-custom rounded-2xl animate-pulse p-5 space-y-4">
-                <div className="h-32 bg-secondary-bg rounded-xl" />
-                <div className="h-4 bg-secondary-bg rounded w-3/4" />
-                <div className="h-4 bg-secondary-bg rounded w-1/2" />
+                <div className="h-32 bg-slate-800 rounded-xl" />
+                <div className="h-4 bg-slate-800 rounded w-3/4" />
+                <div className="h-4 bg-slate-800 rounded w-1/2" />
               </div>
             ))}
           </div>
@@ -705,7 +705,7 @@ export const Cars: React.FC = () => {
       ) : cars.length === 0 ? (
         /* Empty State */
         <div className="h-[50vh] flex flex-col items-center justify-center text-center p-8 bg-card-bg/20 border-dashed border-2 border-border-custom rounded-2xl">
-          <div className="h-16 w-16 bg-secondary-bg border border-border-custom text-text-secondary rounded-2xl flex items-center justify-center mb-4">
+          <div className="h-16 w-16 bg-slate-900 border border-border-custom text-text-secondary rounded-2xl flex items-center justify-center mb-4">
             <CarIcon className="h-8 w-8 opacity-40" />
           </div>
           <h3 className="text-base font-bold text-text-primary">No Vehicles Found</h3>
@@ -729,14 +729,14 @@ export const Cars: React.FC = () => {
             <table className="w-full text-left border-collapse text-xs">
               
               {/* Sticky Header */}
-              <thead className="sticky top-0 bg-[color:var(--card)] border-b border-border-custom text-text-secondary uppercase text-[10px] font-black z-10 select-none">
+              <thead className="sticky top-0 bg-[#161F30] border-b border-border-custom text-text-secondary uppercase text-[10px] font-black z-10 select-none">
                 <tr>
                   <th className="py-4 px-4 w-12 text-center">
                     <input
                       type="checkbox"
                       checked={selectedRowIds.length === cars.length && cars.length > 0}
                       onChange={handleSelectAll}
-                      className="h-4 w-4 bg-secondary-bg border-border-custom text-primary-accent rounded-md cursor-pointer accent-violet-600"
+                      className="h-4 w-4 bg-slate-900 border-border-custom text-primary-accent rounded-md cursor-pointer accent-blue-500"
                     />
                   </th>
                   <th className="py-4 px-4">Image</th>
@@ -744,9 +744,9 @@ export const Cars: React.FC = () => {
                   <th className="py-4 px-4">Model</th>
                   <th className="py-4 px-4">Variant</th>
                   <th className="py-4 px-4 text-center">Year</th>
-                  <th className="hidden 2xl:table-cell py-4 px-4">Transmission</th>
-                  <th className="hidden 2xl:table-cell py-4 px-4">Fuel Type</th>
-                  <th className="hidden 2xl:table-cell py-4 px-4 text-right">Range</th>
+                  <th className="py-4 px-4">Transmission</th>
+                  <th className="py-4 px-4">Fuel Type</th>
+                  <th className="py-4 px-4 text-right">Mileage</th>
                   <th className="py-4 px-4 text-right">Price</th>
                   <th className="py-4 px-4 text-center">Stock (Avail/Total)</th>
                   <th className="py-4 px-4 text-center">Status</th>
@@ -755,7 +755,7 @@ export const Cars: React.FC = () => {
               </thead>
 
               {/* Table Rows */}
-              <tbody className="divide-y divide-border-custom bg-secondary-bg/50">
+              <tbody className="divide-y divide-border-custom bg-slate-900/10">
                 {cars.map(c => {
                   const isSelected = selectedRowIds.includes(c.id);
                   const isMenuOpen = activeMenuId === c.id;
@@ -763,7 +763,7 @@ export const Cars: React.FC = () => {
                   return (
                     <tr
                       key={c.id}
-                      className={`hover:bg-secondary-bg/70 transition-colors ${isSelected ? 'bg-primary-soft' : ''}`}
+                      className={`hover:bg-slate-800/40 transition-colors ${isSelected ? 'bg-blue-500/5' : ''}`}
                     >
                       {/* Checkbox */}
                       <td className="py-3 px-4 text-center">
@@ -771,17 +771,17 @@ export const Cars: React.FC = () => {
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => handleSelectRow(c.id)}
-                          className="h-4 w-4 bg-secondary-bg border-border-custom text-primary-accent rounded-md cursor-pointer accent-violet-600"
+                          className="h-4 w-4 bg-slate-900 border-border-custom text-primary-accent rounded-md cursor-pointer accent-blue-500"
                         />
                       </td>
 
                       {/* Image Thumbnail */}
                       <td className="py-3 px-4 shrink-0">
-                        <div className="h-10 w-16 bg-secondary-bg rounded-lg border border-border-custom overflow-hidden">
+                        <div className="h-10 w-16 bg-slate-950 rounded-lg border border-border-custom overflow-hidden">
                           {c.images && c.images.length > 0 ? (
                             <img src={c.images[0]} alt="featured" className="h-full w-full object-cover" />
                           ) : (
-                            <div className="h-full w-full flex items-center justify-center"><CarIcon className="h-5 w-5 text-text-secondary/50" /></div>
+                            <div className="h-full w-full flex items-center justify-center"><CarIcon className="h-5 w-5 text-slate-700" /></div>
                           )}
                         </div>
                       </td>
@@ -791,10 +791,10 @@ export const Cars: React.FC = () => {
                       <td className="py-3 px-4 font-semibold text-text-primary">{c.model}</td>
                       <td className="py-3 px-4 text-text-secondary truncate max-w-[120px]">{c.variant || '—'}</td>
                       <td className="py-3 px-4 text-center font-semibold text-text-primary">{c.year}</td>
-                      <td className="hidden 2xl:table-cell py-3 px-4 text-text-secondary">{c.transmission}</td>
-                      <td className="hidden 2xl:table-cell py-3 px-4 text-text-secondary">{c.fuel_type}</td>
-                      <td className="hidden 2xl:table-cell py-3 px-4 text-right font-medium text-text-primary">{c.mileage.toLocaleString()} km</td>
-                      <td className="py-3 px-4 text-right font-bold text-emerald-600 dark:text-emerald-400">₹{c.price.toLocaleString()}</td>
+                      <td className="py-3 px-4 text-text-secondary">{c.transmission}</td>
+                      <td className="py-3 px-4 text-text-secondary">{c.fuel_type}</td>
+                      <td className="py-3 px-4 text-right font-medium text-text-primary">{c.mileage.toLocaleString()} km</td>
+                      <td className="py-3 px-4 text-right font-bold text-green-500">₹{c.price.toLocaleString()}</td>
                       <td className="py-3 px-4 text-center font-bold text-text-primary">{c.available_stock || 0} / {c.stock_quantity || 0}</td>
                       
                       {/* Status select dropdown */}
@@ -831,7 +831,7 @@ export const Cars: React.FC = () => {
 
                           <button
                             onClick={() => navigate(`/cars/view/${c.id}`)}
-                            className="p-1 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+                            className="p-1 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
                             title="Inspect Vehicle"
                           >
                             <Eye className="h-4 w-4" />
@@ -839,7 +839,7 @@ export const Cars: React.FC = () => {
                           
                           <button
                             onClick={() => navigate(`/cars/edit/${c.id}`)}
-                            className="p-1 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+                            className="p-1 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
                             title="Edit Vehicle"
                           >
                             <Edit className="h-4 w-4" />
@@ -849,7 +849,7 @@ export const Cars: React.FC = () => {
                           <div className="relative">
                             <button
                               onClick={() => setActiveMenuId(isMenuOpen ? null : c.id)}
-                              className="p-1 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+                              className="p-1 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
                             >
                               <MoreVertical className="h-4 w-4" />
                             </button>
@@ -861,13 +861,13 @@ export const Cars: React.FC = () => {
                                     setSelectedCarForStock(c);
                                     setActiveMenuId(null);
                                   }}
-                                  className="flex items-center gap-2 px-3 py-1.5 w-full hover:bg-secondary-bg text-[11px] font-semibold text-primary-accent"
+                                  className="flex items-center gap-2 px-3 py-1.5 w-full hover:bg-slate-800 text-[11px] font-semibold text-primary-accent"
                                 >
                                   <Boxes className="h-3.5 w-3.5" /> Manage Stock
                                 </button>
                                 <button
                                   onClick={() => handleRowActionCopyLink(c.id)}
-                                  className="flex items-center gap-2 px-3 py-1.5 w-full hover:bg-secondary-bg text-[11px] font-semibold text-text-secondary hover:text-text-primary"
+                                  className="flex items-center gap-2 px-3 py-1.5 w-full hover:bg-slate-800 text-[11px] font-semibold text-text-secondary hover:text-text-primary"
                                 >
                                   <Link className="h-3.5 w-3.5" /> Copy Link
                                 </button>
@@ -903,16 +903,16 @@ export const Cars: React.FC = () => {
               <Card
                 key={c.id}
                 className={`group flex flex-col h-[340px] overflow-hidden hover:shadow-lg transition-all duration-300 relative
-                  ${isSelected ? 'border-primary-accent ring-1 ring-primary-accent bg-secondary-bg/50' : 'bg-card-bg border-border-custom hover:border-slate-650'}
+                  ${isSelected ? 'border-primary-accent ring-1 ring-primary-accent bg-slate-900/60' : 'bg-card-bg border-border-custom hover:border-slate-650'}
                 `}
               >
                 
                 {/* Image wrapper */}
-                <div className="relative h-44 bg-secondary-bg w-full overflow-hidden shrink-0">
+                <div className="relative h-44 bg-slate-950 w-full overflow-hidden shrink-0">
                   {c.images && c.images.length > 0 ? (
                     <img src={c.images[0]} alt={c.model} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   ) : (
-                    <div className="h-full w-full flex items-center justify-center"><CarIcon className="h-10 w-10 text-text-secondary/50" /></div>
+                    <div className="h-full w-full flex items-center justify-center"><CarIcon className="h-10 w-10 text-slate-700" /></div>
                   )}
 
                   {/* Status tag */}
@@ -924,7 +924,7 @@ export const Cars: React.FC = () => {
                       type="checkbox"
                       checked={isSelected}
                       onChange={() => handleSelectRow(c.id)}
-                      className="h-4 w-4 bg-slate-950/80 border-border-custom text-primary-accent rounded-md cursor-pointer accent-violet-600"
+                      className="h-4 w-4 bg-slate-950/80 border-border-custom text-primary-accent rounded-md cursor-pointer accent-blue-500"
                     />
                   </div>
                 </div>
@@ -964,14 +964,14 @@ export const Cars: React.FC = () => {
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => navigate(`/cars/view/${c.id}`)}
-                        className="p-1 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+                        className="p-1 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
                         title="Inspect Vehicle"
                       >
                         <Eye className="h-3.5 w-3.5" />
                       </button>
                       <button
                         onClick={() => navigate(`/cars/edit/${c.id}`)}
-                        className="p-1 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+                        className="p-1 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
                         title="Edit"
                       >
                         <Edit className="h-3.5 w-3.5" />
@@ -1005,7 +1005,7 @@ export const Cars: React.FC = () => {
                 setPageSize(Number(e.target.value) as any);
                 setCurrentPage(1);
               }}
-              className="bg-secondary-bg border border-border-custom rounded-lg px-2.5 py-1 text-text-primary outline-none focus:border-primary-accent cursor-pointer"
+              className="bg-slate-900 border border-border-custom rounded-lg px-2.5 py-1 text-text-primary outline-none focus:border-primary-accent cursor-pointer"
             >
               {[10, 25, 50, 100].map(sz => (
                 <option key={sz} value={sz}>{sz}</option>
@@ -1027,7 +1027,7 @@ export const Cars: React.FC = () => {
             </Button>
             
             <div className="flex items-center gap-1.5 font-bold text-text-secondary">
-              <span className="text-text-primary font-black bg-secondary-bg border border-border-custom px-2.5 py-1 rounded-lg">
+              <span className="text-text-primary font-black bg-slate-900 border border-border-custom px-2.5 py-1 rounded-lg">
                 {currentPage}
               </span>
               <span>/</span>
@@ -1091,7 +1091,7 @@ export const Cars: React.FC = () => {
               </div>
               <button
                 onClick={() => setSelectedCarForStock(null)}
-                className="p-1 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+                className="p-1 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>

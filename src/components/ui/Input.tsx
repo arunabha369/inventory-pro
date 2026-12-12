@@ -55,12 +55,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             type={currentType}
             ref={ref}
-            className={`w-full h-11 bg-secondary-bg border rounded-xl text-sm px-4 text-text-primary transition-all duration-200 outline-none
+            className={`w-full h-12 bg-secondary-bg border rounded-xl text-sm px-4 text-text-primary transition-all duration-200 outline-none
               ${leftIcon ? 'pl-11' : ''}
               ${rightIcon || isPassword ? 'pr-11' : ''}
               ${error 
                 ? 'border-danger/70 focus:border-danger focus:ring-1 focus:ring-danger' 
-                : 'border-border-custom hover:border-primary-accent/40 focus:border-primary-accent focus:ring-2 focus:ring-primary-accent/20'
+                : 'border-border-custom focus:border-primary-accent focus:ring-1 focus:ring-primary-accent'
               }
               disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
             {...props}

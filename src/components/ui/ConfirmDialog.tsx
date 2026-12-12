@@ -87,7 +87,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="text-text-secondary hover:text-text-primary rounded-lg p-1 hover:bg-secondary-bg transition-colors cursor-pointer"
+            className="text-text-secondary hover:text-text-primary rounded-lg p-1 hover:bg-slate-800 transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="h-4 w-4" />
@@ -102,7 +102,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         </div>
 
         {/* Actions */}
-        <div className="px-6 py-4 bg-secondary-bg/50 border-t border-border-custom flex items-center justify-end gap-3">
+        <div className="px-6 py-4 bg-slate-900/30 border-t border-border-custom flex items-center justify-end gap-3">
           <Button
             variant="ghost"
             size="sm"

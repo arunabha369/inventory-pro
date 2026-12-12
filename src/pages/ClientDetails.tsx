@@ -674,7 +674,7 @@ export const ClientDetails: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleOpenVehicleModal}
-                    className="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-secondary-bg text-text-secondary border border-border-custom hover:text-text-primary hover:border-primary-accent/40 hover:bg-secondary-bg/70 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+                    className="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-secondary-bg text-text-secondary border border-border-custom hover:text-text-primary hover:border-primary-accent/40 hover:bg-slate-800/80 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
                   >
                     <Edit className="h-3.5 w-3.5" />
                     Edit Primary
@@ -736,7 +736,7 @@ export const ClientDetails: React.FC = () => {
                                   Primary
                                 </span>
                               ) : (
-                                <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-secondary-bg text-text-secondary border border-border-custom">
+                                <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-text-secondary border border-border-custom">
                                   Vehicle #{idx + 1}
                                 </span>
                               )}
@@ -793,7 +793,7 @@ export const ClientDetails: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => navigate(`/accounts/${item.saleId}`)}
-                              className="text-xs font-bold px-3 py-1.5 rounded-xl bg-card-bg hover:bg-secondary-bg text-text-secondary hover:text-primary-accent border border-border-custom hover:border-primary-accent/40 transition-all shrink-0 cursor-pointer flex items-center gap-1"
+                              className="text-xs font-bold px-3 py-1.5 rounded-xl bg-secondary-bg hover:bg-slate-800 text-text-secondary hover:text-primary-accent border border-border-custom hover:border-primary-accent/40 transition-all shrink-0 cursor-pointer flex items-center gap-1"
                             >
                               View Accounts Invoice & Ledger →
                             </button>
@@ -1004,7 +1004,7 @@ export const ClientDetails: React.FC = () => {
                     <div
                       key={apt.id}
                       onClick={() => navigate(`/appointments/view/${apt.id}`)}
-                      className="flex items-start gap-3 p-4 bg-card-bg hover:bg-secondary-bg/85 border border-border-custom hover:border-primary-accent/40 rounded-xl cursor-pointer transition-all duration-200"
+                      className="flex items-start gap-3 p-4 bg-secondary-bg hover:bg-secondary-bg/85 border border-border-custom hover:border-primary-accent/40 rounded-xl cursor-pointer transition-all duration-200"
                     >
                       <div className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0
                         ${apt.status === 'completed' ? 'bg-success/10 text-success' :
@@ -1057,7 +1057,7 @@ export const ClientDetails: React.FC = () => {
                     <div
                       key={enq.id}
                       onClick={() => navigate(`/enquiries/${enq.id}`)}
-                      className="p-4 bg-card-bg hover:bg-secondary-bg/85 border border-border-custom hover:border-primary-accent/40 rounded-xl space-y-2 cursor-pointer transition-all duration-200"
+                      className="p-4 bg-secondary-bg hover:bg-secondary-bg/85 border border-border-custom hover:border-primary-accent/40 rounded-xl space-y-2 cursor-pointer transition-all duration-200"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-xs font-bold text-text-primary truncate">{enq.vehicle_name || 'General Enquiry'}</p>

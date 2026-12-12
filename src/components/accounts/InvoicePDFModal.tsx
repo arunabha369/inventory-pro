@@ -38,7 +38,7 @@ export const InvoicePDFModal: React.FC<InvoicePDFModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto animate-fade-in print:p-0 print:bg-white print:static">
-      <div className="bg-card-bg border border-border-custom rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden print:border-none print:shadow-none print:max-w-none print:max-h-none print:w-full print:rounded-none">
+      <div className="bg-slate-900 border border-border-custom rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden print:border-none print:shadow-none print:max-w-none print:max-h-none print:w-full print:rounded-none">
         
         {/* Screen Header Controls (Hidden during print) */}
         <div className="p-4 bg-secondary-bg border-b border-border-custom flex items-center justify-between shrink-0 print:hidden">
@@ -57,14 +57,14 @@ export const InvoicePDFModal: React.FC<InvoicePDFModalProps> = ({
             </button>
             <button
               onClick={handlePrint}
-              className="px-3.5 py-1.5 bg-card-bg hover:bg-secondary-bg text-text-primary border border-border-custom rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-text-primary border border-border-custom rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
               Print Invoice
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 text-text-secondary hover:text-text-primary hover:bg-secondary-bg rounded-xl transition-colors cursor-pointer"
+              className="p-1.5 text-text-secondary hover:text-text-primary hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -72,7 +72,7 @@ export const InvoicePDFModal: React.FC<InvoicePDFModalProps> = ({
         </div>
 
         {/* Printable Document Container */}
-        <div className="flex-1 overflow-y-auto p-6 bg-secondary-bg/60 print:p-0 print:bg-white print:overflow-visible">
+        <div className="flex-1 overflow-y-auto p-6 bg-slate-950/40 print:p-0 print:bg-white print:overflow-visible">
           <div
             id="printable-invoice-document"
             style={{

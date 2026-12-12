@@ -1,133 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
 
-/* ------------------------------------------------------------------
-   Design tokens. Every page reads these, so the whole console follows
-   one palette in light and dark mode.
-   ------------------------------------------------------------------ */
 :root {
-  --background: #f4f5fa;
-  --foreground: #11142a;
+  --background: #eff1f5;
+  --foreground: #4c4f69;
   --card: #ffffff;
-  --card-foreground: #11142a;
-  --popover: #ffffff;
-  --popover-foreground: #11142a;
-  --primary: #6c47ff;
-  --primary-strong: #5a34f5;
-  --primary-soft: #efeaff;
+  --card-foreground: #4c4f69;
+  --popover: #ccd0da;
+  --popover-foreground: #4c4f69;
+  --primary: #8839ef;
   --primary-foreground: #ffffff;
-  --secondary: #eceef6;
-  --secondary-foreground: #11142a;
-  --muted: #eef0f7;
-  --muted-foreground: #5d6380;
-  --accent: #0ea5e9;
+  --secondary: #ccd0da;
+  --secondary-foreground: #4c4f69;
+  --muted: #dce0e8;
+  --muted-foreground: #6c6f85;
+  --accent: #04a5e5;
   --accent-foreground: #ffffff;
-  --destructive: #e11d48;
+  --destructive: #d20f39;
   --destructive-foreground: #ffffff;
-  --border: #e2e5ef;
-  --input: #e2e5ef;
-  --ring: #6c47ff;
-  --chart-1: #6c47ff;
-  --chart-2: #0ea5e9;
-  --chart-3: #0d9b6c;
-  --chart-4: #d97706;
-  --chart-5: #ec4899;
-  --sidebar: #f0f2f9;
-  --sidebar-foreground: #11142a;
-  --sidebar-primary: #6c47ff;
+  --border: #bcc0cc;
+  --input: #ccd0da;
+  --ring: #8839ef;
+  --chart-1: #8839ef;
+  --chart-2: #04a5e5;
+  --chart-3: #40a02b;
+  --chart-4: #fe640b;
+  --chart-5: #dc8a78;
+  --sidebar: #e6e9ef;
+  --sidebar-foreground: #4c4f69;
+  --sidebar-primary: #8839ef;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #0ea5e9;
+  --sidebar-accent: #04a5e5;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #e2e5ef;
-  --sidebar-ring: #6c47ff;
-  --nav-surface: #ffffff;
-  --glow-1: rgba(108, 71, 255, 0.10);
-  --glow-2: rgba(14, 165, 233, 0.08);
-  --shadow-card: 0 1px 2px rgba(17, 20, 42, 0.04), 0 8px 24px -12px rgba(17, 20, 42, 0.10);
-  --shadow-pop: 0 20px 50px -20px rgba(17, 20, 42, 0.30);
-  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', system-ui, sans-serif;
+  --sidebar-border: #bcc0cc;
+  --sidebar-ring: #8839ef;
+  --font-sans: 'Inter', 'Montserrat', sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --radius: 0.75rem;
-  --series-1: #6c47ff;
-  --series-2: #0284c7;
+  --font-mono: 'Fira Code', monospace;
+  --radius: 0.35rem;
 }
 
 .dark {
-  --background: #0a0b12;
-  --foreground: #e8eaf5;
-  --card: #11131e;
-  --card-foreground: #e8eaf5;
-  --popover: #161928;
-  --popover-foreground: #e8eaf5;
-  --primary: #8d70ff;
-  --primary-strong: #7a5cff;
-  --primary-soft: rgba(141, 112, 255, 0.14);
-  --primary-foreground: #ffffff;
-  --secondary: #1a1d2c;
-  --secondary-foreground: #e8eaf5;
-  --muted: #161927;
-  --muted-foreground: #8d93ad;
-  --accent: #38bdf8;
-  --accent-foreground: #0a0b12;
-  --destructive: #fb7185;
-  --destructive-foreground: #0a0b12;
-  --border: #22263a;
-  --input: #22263a;
-  --ring: #8d70ff;
-  --chart-1: #8d70ff;
-  --chart-2: #38bdf8;
-  --chart-3: #34d399;
-  --chart-4: #fbbf24;
-  --chart-5: #f472b6;
-  --sidebar: #0d0f19;
-  --sidebar-foreground: #e8eaf5;
-  --sidebar-primary: #8d70ff;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #38bdf8;
-  --sidebar-accent-foreground: #0a0b12;
-  --sidebar-border: #1c2032;
-  --sidebar-ring: #8d70ff;
-  --nav-surface: #0d0f19;
-  --glow-1: rgba(141, 112, 255, 0.16);
-  --glow-2: rgba(56, 189, 248, 0.08);
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px -18px rgba(0, 0, 0, 0.8);
-  --shadow-pop: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
-  --series-1: #8d70ff;
-  --series-2: #0ea5e9;
-}
-
-/*
-  Several screens were written for dark mode and use fixed shades such as
-  bg-slate-800 for hover surfaces or text-emerald-400 for status text. In light
-  mode those shades read as dark blocks or faint text, so they are mapped to
-  their light-mode equivalents here. Dark mode keeps Tailwind's own values.
-*/
-html:not(.dark) {
-  --color-slate-400: #64748b;
-  --color-slate-500: #64748b;
-  --color-slate-600: #cbd2e1;
-  --color-slate-700: #e3e6f0;
-  --color-slate-800: #eceef6;
-  --color-slate-900: #f3f4fa;
-  --color-emerald-400: #059669;
-  --color-green-400: #16a34a;
-  --color-blue-400: #2563eb;
-  --color-sky-400: #0284c7;
-  --color-cyan-400: #0891b2;
-  --color-purple-400: #7c3aed;
-  --color-violet-400: #7c3aed;
-  --color-indigo-400: #4f46e5;
-  --color-amber-400: #b45309;
-  --color-yellow-400: #a16207;
-  --color-yellow-500: #a16207;
-  --color-orange-400: #c2410c;
-  --color-red-400: #dc2626;
-  --color-rose-400: #e11d48;
-  --color-pink-400: #db2777;
-  --color-teal-400: #0d9488;
+  --background: #181825;
+  --foreground: #cdd6f4;
+  --card: #1e1e2e;
+  --card-foreground: #cdd6f4;
+  --popover: #45475a;
+  --popover-foreground: #cdd6f4;
+  --primary: #cba6f7;
+  --primary-foreground: #1e1e2e;
+  --secondary: #585b70;
+  --secondary-foreground: #cdd6f4;
+  --muted: #292c3c;
+  --muted-foreground: #a6adc8;
+  --accent: #89dceb;
+  --accent-foreground: #1e1e2e;
+  --destructive: #f38ba8;
+  --destructive-foreground: #1e1e2e;
+  --border: #313244;
+  --input: #313244;
+  --ring: #cba6f7;
+  --chart-1: #cba6f7;
+  --chart-2: #89dceb;
+  --chart-3: #a6e3a1;
+  --chart-4: #fab387;
+  --chart-5: #f5e0dc;
+  --sidebar: #11111b;
+  --sidebar-foreground: #cdd6f4;
+  --sidebar-primary: #cba6f7;
+  --sidebar-primary-foreground: #1e1e2e;
+  --sidebar-accent: #89dceb;
+  --sidebar-accent-foreground: #1e1e2e;
+  --sidebar-border: #45475a;
+  --sidebar-ring: #cba6f7;
 }
 
 @theme {
@@ -135,150 +82,52 @@ html:not(.dark) {
   --color-secondary-bg: var(--sidebar);
   --color-card-bg: var(--card);
   --color-primary-accent: var(--primary);
-  --color-primary-strong: var(--primary-strong);
-  --color-primary-soft: var(--primary-soft);
-  --color-accent: var(--accent);
   --color-success: var(--chart-3);
   --color-danger: var(--destructive);
   --color-warning: var(--chart-4);
   --color-text-primary: var(--foreground);
   --color-text-secondary: var(--muted-foreground);
   --color-border-custom: var(--border);
-  --color-nav-surface: var(--nav-surface);
-
+  
   --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
   --font-mono: var(--font-mono);
-
-  --shadow-card: var(--shadow-card);
-  --shadow-pop: var(--shadow-pop);
-
-  --animate-fade-in: fade-in 0.25s ease-out both;
-  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-scale-in: scale-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-slide-down: slide-down 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-slide-in: slide-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-spin-slow: spin 3s linear infinite;
-
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes scale-in {
-    from { opacity: 0; transform: scale(0.96); }
-    to { opacity: 1; transform: scale(1); }
-  }
-  @keyframes slide-down {
-    from { opacity: 0; transform: translateY(-8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes slide-in {
-    from { opacity: 0; transform: translateX(-12px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
 }
 
 @layer base {
   html, body {
-    @apply bg-primary-bg text-text-primary font-sans antialiased selection:bg-primary-accent/25 selection:text-text-primary overflow-x-hidden;
+    @apply bg-primary-bg text-text-primary font-sans antialiased selection:bg-primary-accent/30 selection:text-text-primary overflow-x-hidden;
     background-color: var(--color-primary-bg);
     color: var(--color-text-primary);
-    font-feature-settings: 'cv11', 'ss01';
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  /* Soft ambient light behind the console */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background:
-      radial-gradient(900px 500px at 85% -10%, var(--glow-1), transparent 60%),
-      radial-gradient(700px 420px at 10% 110%, var(--glow-2), transparent 60%);
+  /* Custom Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
   }
-  #root { position: relative; z-index: 1; }
-
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    letter-spacing: -0.015em;
+  ::-webkit-scrollbar-track {
+    background: var(--color-primary-bg);
   }
-
-  /* Tabular figures keep amounts and counts aligned in tables and cards */
-  td, .tabular { font-variant-numeric: tabular-nums; }
-
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb {
     background: var(--color-border-custom);
     border-radius: 9999px;
-    border: 2px solid var(--color-primary-bg);
   }
-  ::-webkit-scrollbar-thumb:hover { background: var(--color-text-secondary); }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-secondary);
+  }
 
+  /* Focus outline settings for accessibility */
   *:focus-visible {
-    @apply outline-none ring-2 ring-primary-accent/60 ring-offset-2 ring-offset-primary-bg;
-  }
-
-  .dark select, .dark input[type='date'], .dark input[type='time'] {
-    color-scheme: dark;
+    @apply outline-none ring-2 ring-primary-accent ring-offset-2 ring-offset-primary-bg;
   }
 }
 
-/* Shared building blocks for new and refreshed screens */
-@layer components {
-  .surface {
-    background: var(--color-card-bg);
-    border: 1px solid var(--color-border-custom);
-    border-radius: 1rem;
-    box-shadow: var(--shadow-card);
-  }
-
-  .glass-panel {
-    background: color-mix(in srgb, var(--color-card-bg) 72%, transparent);
-    backdrop-filter: blur(14px) saturate(140%);
-    border: 1px solid var(--color-border-custom);
-  }
-
-  .brand-gradient {
-    background-image: linear-gradient(135deg, var(--primary) 0%, #a855f7 55%, #ec4899 120%);
-  }
-
-  .text-gradient {
-    background-image: linear-gradient(120deg, var(--primary) 0%, #a855f7 60%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .page-title {
-    font-family: var(--font-display);
-    @apply text-2xl md:text-[1.7rem] font-extrabold tracking-tight text-text-primary;
-  }
-
-  .kpi-label {
-    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-text-secondary;
-  }
-
-  .chip {
-    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap;
-  }
-
-  .field {
-    @apply w-full h-11 rounded-xl border border-border-custom bg-secondary-bg px-3.5 text-sm text-text-primary outline-none transition focus:border-primary-accent focus:ring-2 focus:ring-primary-accent/20;
-  }
-
-  .th {
-    @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-text-secondary whitespace-nowrap;
-  }
-  .td {
-    @apply px-4 py-3.5 text-sm text-text-primary whitespace-nowrap;
-  }
+/* Glassmorphism utility card */
+.glass-panel {
+  background: color-mix(in srgb, var(--color-card-bg) 70%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-custom);
 }
 
 /* Smooth charts grid lines */
@@ -287,12 +136,72 @@ html:not(.dark) {
   stroke-dasharray: 3 3;
 }
 
+/* Pulse indicator animation */
 @keyframes soft-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(0.95); }
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
 }
-.pulse-indicator { animation: soft-pulse 2s infinite ease-in-out; }
 
-@media print {
-  body::before { display: none; }
+.pulse-indicator {
+  animation: soft-pulse 2s infinite ease-in-out;
+}
+
+/* ------------------------------------------------------------------
+   Shared classes for the Stock Center, Spare Parts, Batteries,
+   EMI Plans and Reports screens. They use the same colours, radius
+   and type as the rest of the console so those screens match it.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-primary-soft: color-mix(in srgb, var(--primary) 12%, transparent);
+  --font-display: var(--font-sans);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-pop: 0 20px 40px -16px rgba(0, 0, 0, 0.35);
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-scale-in: scale-in 0.2s ease-out both;
+  --animate-rise: fade-in 0.25s ease-out both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+@layer components {
+  .surface {
+    @apply bg-card-bg border border-border-custom rounded-2xl shadow-sm;
+  }
+  .brand-gradient {
+    background-color: var(--color-primary-accent);
+  }
+  .text-gradient {
+    color: var(--color-primary-accent);
+  }
+  .page-title {
+    @apply text-2xl font-black text-text-primary tracking-tight;
+  }
+  .kpi-label {
+    @apply text-[10px] font-bold uppercase tracking-wider text-text-secondary;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-extrabold uppercase whitespace-nowrap;
+  }
+  .field {
+    @apply w-full h-12 rounded-xl border border-border-custom bg-secondary-bg px-4 text-sm text-text-primary outline-none transition-all duration-200 focus:border-primary-accent focus:ring-1 focus:ring-primary-accent;
+  }
+  .th {
+    @apply py-3 px-4 text-left text-[11px] font-bold uppercase tracking-wider text-text-secondary whitespace-nowrap;
+  }
+  .td {
+    @apply py-3 px-4 text-xs text-text-primary whitespace-nowrap;
+  }
 }

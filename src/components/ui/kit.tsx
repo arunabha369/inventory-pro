@@ -21,12 +21,12 @@ export const PageHeader: React.FC<{
 export type Tone = 'violet' | 'sky' | 'emerald' | 'amber' | 'rose' | 'slate';
 
 const toneTile: Record<Tone, string> = {
-  violet: 'bg-violet-500/12 text-violet-600 dark:text-violet-300',
-  sky: 'bg-sky-500/12 text-sky-600 dark:text-sky-300',
-  emerald: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-300',
-  amber: 'bg-amber-500/14 text-amber-600 dark:text-amber-300',
-  rose: 'bg-rose-500/12 text-rose-600 dark:text-rose-300',
-  slate: 'bg-slate-500/12 text-slate-600 dark:text-slate-300'
+  violet: 'bg-slate-900 border border-border-custom text-primary-accent',
+  sky: 'bg-slate-900 border border-border-custom text-blue-400',
+  emerald: 'bg-slate-900 border border-border-custom text-emerald-400',
+  amber: 'bg-slate-900 border border-border-custom text-amber-400',
+  rose: 'bg-slate-900 border border-border-custom text-rose-400',
+  slate: 'bg-slate-900 border border-border-custom text-text-secondary'
 };
 
 /** KPI tile: label, big value, a short hint and a tinted icon. */
@@ -44,15 +44,15 @@ export const StatTile: React.FC<{
     role={onClick ? 'button' : undefined}
     tabIndex={onClick ? 0 : undefined}
     onKeyDown={onClick ? e => (e.key === 'Enter' || e.key === ' ') && onClick() : undefined}
-    className={`surface group relative overflow-hidden p-5 transition-all duration-200 ${onClick ? 'cursor-pointer hover:-translate-y-0.5 hover:shadow-pop hover:border-primary-accent/40' : ''} ${emphasis ? 'ring-1 ring-primary-accent/25' : ''}`}
+    className={`surface group relative overflow-hidden p-5 transition-all duration-300 ${onClick ? 'cursor-pointer hover:shadow-md hover:border-slate-600 hover:-translate-y-0.5' : ''} ${emphasis ? 'ring-1 ring-primary-accent/25' : ''}`}
   >
-    <div className="flex items-start justify-between gap-3">
-      <div className="min-w-0 space-y-2">
+    <div className="flex items-center justify-between gap-3">
+      <div className="min-w-0 space-y-1">
         <p className="kpi-label">{label}</p>
-        <p className="font-display text-[26px] font-extrabold leading-none tracking-tight text-text-primary">{value}</p>
+        <p className="text-2xl font-black tracking-tight text-text-primary">{value}</p>
         {hint && <div className="text-xs text-text-secondary">{hint}</div>}
       </div>
-      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${toneTile[tone]} transition-transform duration-300 group-hover:scale-105`}>
+      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${toneTile[tone]} transition-all duration-300 group-hover:border-slate-500`}>
         {icon}
       </div>
     </div>
@@ -60,16 +60,16 @@ export const StatTile: React.FC<{
 );
 
 const badgeTone: Record<Tone, string> = {
-  violet: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 ring-violet-500/20',
-  sky: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 ring-sky-500/20',
-  emerald: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 ring-emerald-500/20',
-  amber: 'bg-amber-500/12 text-amber-700 dark:text-amber-300 ring-amber-500/25',
-  rose: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 ring-rose-500/20',
-  slate: 'bg-slate-500/10 text-slate-600 dark:text-slate-300 ring-slate-500/20'
+  violet: 'bg-primary-accent/10 text-primary-accent border-primary-accent/30',
+  sky: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
+  emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+  amber: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+  rose: 'bg-rose-500/10 text-rose-400 border-rose-500/30',
+  slate: 'bg-slate-800 text-slate-400 border-slate-700'
 };
 
 export const Badge: React.FC<{ tone?: Tone; children: React.ReactNode; dot?: boolean }> = ({ tone = 'slate', children, dot }) => (
-  <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${badgeTone[tone]}`}>
+  <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-extrabold uppercase ${badgeTone[tone]}`}>
     {dot && <span className="h-1.5 w-1.5 rounded-full bg-current" />}
     {children}
   </span>
@@ -89,12 +89,12 @@ export function Tabs<T extends string>({ value, onChange, items }: {
           type="button"
           onClick={() => onChange(it.value)}
           className={`flex shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
-            value === it.value ? 'bg-card-bg text-text-primary shadow-card' : 'text-text-secondary hover:text-text-primary'
+            value === it.value ? 'bg-primary-accent text-white shadow-lg shadow-blue-500/10' : 'text-text-secondary hover:text-text-primary hover:bg-slate-800/60'
           }`}
         >
           {it.label}
           {it.count !== undefined && (
-            <span className={`rounded-md px-1.5 text-[10px] font-bold ${value === it.value ? 'bg-primary-soft text-primary-accent' : 'bg-card-bg/60'}`}>{it.count}</span>
+            <span className={`rounded-md px-1.5 text-[10px] font-bold ${value === it.value ? 'bg-white/20 text-white' : 'bg-card-bg/60'}`}>{it.count}</span>
           )}
         </button>
       ))}
@@ -105,7 +105,7 @@ export function Tabs<T extends string>({ value, onChange, items }: {
 export const EmptyState: React.FC<{ icon: React.ReactNode; title: string; text?: string; action?: React.ReactNode }> = ({ icon, title, text, action }) => (
   <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
     <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft text-primary-accent">{icon}</div>
-    <p className="font-display text-base font-bold text-text-primary">{title}</p>
+    <p className="text-base font-bold text-text-primary">{title}</p>
     {text && <p className="mt-1 max-w-sm text-sm text-text-secondary">{text}</p>}
     {action && <div className="mt-5">{action}</div>}
   </div>
@@ -134,7 +134,7 @@ export const Modal: React.FC<{
   const width = size === 'xl' ? 'max-w-4xl' : size === 'lg' ? 'max-w-2xl' : 'max-w-lg';
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm animate-fade-in sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/80 p-0 backdrop-blur-sm animate-fade-in sm:items-center sm:p-4"
       onMouseDown={e => e.target === e.currentTarget && onClose()}
     >
       <div
@@ -143,13 +143,13 @@ export const Modal: React.FC<{
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`flex max-h-[92vh] w-full ${width} flex-col overflow-hidden rounded-t-2xl border border-border-custom bg-card-bg shadow-pop outline-none animate-scale-in sm:rounded-2xl`}
+        className={`flex max-h-[92vh] w-full ${width} flex-col overflow-hidden rounded-t-2xl border border-border-custom bg-card-bg shadow-xl outline-none animate-scale-in sm:rounded-2xl`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-border-custom px-6 py-5">
           <div className="flex items-start gap-3">
             {icon && <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-accent">{icon}</div>}
             <div>
-              <h3 className="font-display text-base font-bold text-text-primary">{title}</h3>
+              <h3 className="text-base font-bold text-text-primary">{title}</h3>
               {subtitle && <p className="mt-0.5 text-xs text-text-secondary">{subtitle}</p>}
             </div>
           </div>
@@ -166,7 +166,7 @@ export const Modal: React.FC<{
 
 export const Field: React.FC<{ label: string; hint?: string; children: React.ReactNode; className?: string }> = ({ label, hint, children, className = '' }) => (
   <label className={`block space-y-1.5 ${className}`}>
-    <span className="text-xs font-semibold text-text-secondary">{label}</span>
+    <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider select-none">{label}</span>
     {children}
     {hint && <span className="block text-[11px] text-text-secondary/80">{hint}</span>}
   </label>

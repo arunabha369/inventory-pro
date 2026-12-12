@@ -319,7 +319,7 @@ export const Accounts: React.FC = () => {
         );
       case 'Cancelled':
         return (
-          <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-secondary-bg text-slate-400 border border-border-custom">
+          <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
             <X className="h-3 w-3" /> Cancelled
           </span>
         );
@@ -591,7 +591,7 @@ export const Accounts: React.FC = () => {
                 variant="secondary"
                 size="sm"
                 onClick={handleExportSalesCSV}
-                className="h-10 text-xs font-bold shrink-0 cursor-pointer border border-border-custom hover:bg-secondary-bg"
+                className="h-10 text-xs font-bold shrink-0 cursor-pointer border border-border-custom hover:bg-slate-800"
                 leftIcon={<Download className="h-4 w-4 text-emerald-400" />}
               >
                 Export Sales CSV
@@ -627,7 +627,7 @@ export const Accounts: React.FC = () => {
                     </tr>
                   ) : salesList.length > 0 ? (
                     salesList.map(sale => (
-                      <tr key={sale.id} className="hover:bg-secondary-bg/70 transition-colors">
+                      <tr key={sale.id} className="hover:bg-slate-900/40 transition-colors">
                         <td className="py-3 px-4 font-mono font-bold text-primary-accent">
                           {sale.invoice_number}
                         </td>
@@ -640,7 +640,7 @@ export const Accounts: React.FC = () => {
                         <td className="py-3 px-4 font-semibold text-text-primary">
                           {sale.car_brand} {sale.car_model}
                         </td>
-                        <td className="py-3 px-4 font-mono font-bold text-text-secondary">
+                        <td className="py-3 px-4 font-mono font-bold text-slate-300">
                           {sale.chassis_number}
                         </td>
                         <td className="py-3 px-4 text-text-secondary">
@@ -658,16 +658,16 @@ export const Accounts: React.FC = () => {
                         <td className="py-3 px-4 text-center">
                           {getStatusBadge(sale.status)}
                         </td>
-                        <td className="py-3 px-4">
-                          <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
-                          <button
+                        <td className="py-3 px-4 text-right space-x-1">
+                          <Button
+                            size="sm"
+                            variant="secondary"
                             onClick={() => setPdfModalSale(sale)}
-                            title="Invoice PDF"
-                            aria-label="Invoice PDF"
-                            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-border-custom bg-card-bg text-primary-accent transition-colors hover:bg-primary-soft"
+                            className="text-[10px] h-7 px-2 font-bold cursor-pointer"
+                            leftIcon={<Receipt className="h-3 w-3 text-primary-accent" />}
                           >
-                            <Receipt className="h-3.5 w-3.5" />
-                          </button>
+                            PDF
+                          </Button>
                           <Button
                             size="sm"
                             variant="secondary"
@@ -688,7 +688,6 @@ export const Accounts: React.FC = () => {
                               Pay
                             </Button>
                           )}
-                          </div>
                         </td>
                       </tr>
                     ))
@@ -745,7 +744,7 @@ export const Accounts: React.FC = () => {
                   variant="secondary"
                   size="sm"
                   onClick={handleExportOutstandingCSV}
-                  className="h-10 text-xs font-bold shrink-0 cursor-pointer border border-border-custom hover:bg-secondary-bg"
+                  className="h-10 text-xs font-bold shrink-0 cursor-pointer border border-border-custom hover:bg-slate-800"
                   leftIcon={<Download className="h-4 w-4 text-emerald-400" />}
                 >
                   Export CSV
@@ -845,7 +844,7 @@ export const Accounts: React.FC = () => {
                     </tr>
                   ) : filteredOutstandingSales.length > 0 ? (
                     filteredOutstandingSales.map(sale => (
-                      <tr key={sale.id} className="hover:bg-secondary-bg/70 transition-colors">
+                      <tr key={sale.id} className="hover:bg-slate-900/40 transition-colors">
                         <td className="py-3 px-4">
                           <p className="font-bold text-text-primary">{sale.client_name}</p>
                           <p className="text-[10px] text-text-secondary">{sale.client_phone}</p>
@@ -855,7 +854,7 @@ export const Accounts: React.FC = () => {
                         </td>
                         <td className="py-3 px-4">
                           <p className="font-semibold text-text-primary">{sale.car_brand} {sale.car_model}</p>
-                          <p className="text-[10px] font-mono text-text-secondary">{sale.chassis_number}</p>
+                          <p className="text-[10px] font-mono text-slate-300">{sale.chassis_number}</p>
                         </td>
                         <td className="py-3 px-4 text-right font-extrabold text-text-primary">
                           ₹{sale.final_amount.toLocaleString('en-IN')}
@@ -885,7 +884,7 @@ export const Accounts: React.FC = () => {
                         <td className="py-3 px-4 text-center">
                           {getStatusBadge(sale.status)}
                         </td>
-                        <td className="py-3 px-4 text-right space-x-1 whitespace-nowrap">
+                        <td className="py-3 px-4 text-right space-x-1">
                           <Button
                             size="sm"
                             variant="secondary"
@@ -939,7 +938,7 @@ export const Accounts: React.FC = () => {
                 variant="secondary"
                 size="sm"
                 onClick={handleExportPaymentsCSV}
-                className="text-xs font-bold cursor-pointer border border-border-custom hover:bg-secondary-bg"
+                className="text-xs font-bold cursor-pointer border border-border-custom hover:bg-slate-800"
                 leftIcon={<Download className="h-4 w-4 text-purple-400" />}
               >
                 Export Payment Receipts CSV
@@ -978,7 +977,7 @@ export const Accounts: React.FC = () => {
               <span className="text-2xl font-black text-rose-400 mt-1 block">{summary?.overdue_count || 0}</span>
               <span className="text-[10px] text-text-secondary font-semibold">Past Due Date</span>
             </Card>
-            <Card className="bg-card-bg border border-border-custom p-3 text-center">
+            <Card className="bg-card-bg border border-slate-700 p-3 text-center">
               <span className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider block">Cancelled Sales</span>
               <span className="text-2xl font-black text-slate-400 mt-1 block">{summary?.cancelled_count || 0}</span>
               <span className="text-[10px] text-text-secondary font-semibold">Historical Audit Only</span>
@@ -1006,7 +1005,7 @@ export const Accounts: React.FC = () => {
                 <tbody className="divide-y divide-border-custom/50">
                   {breakdowns?.modelBreakdown && breakdowns.modelBreakdown.length > 0 ? (
                     breakdowns.modelBreakdown.map(m => (
-                      <tr key={m.model} className="hover:bg-secondary-bg/70 transition-colors">
+                      <tr key={m.model} className="hover:bg-slate-900/40 transition-colors">
                         <td className="py-3 px-4 font-bold text-text-primary">{m.model}</td>
                         <td className="py-3 px-4 text-center font-extrabold text-purple-400">{m.count}</td>
                         <td className="py-3 px-4 text-right font-extrabold text-text-primary">₹{m.totalSales.toLocaleString('en-IN')}</td>
@@ -1045,7 +1044,7 @@ export const Accounts: React.FC = () => {
                 <tbody className="divide-y divide-border-custom/50">
                   {breakdowns?.methodBreakdown && breakdowns.methodBreakdown.length > 0 ? (
                     breakdowns.methodBreakdown.map(pm => (
-                      <tr key={pm.method} className="hover:bg-secondary-bg/70 transition-colors">
+                      <tr key={pm.method} className="hover:bg-slate-900/40 transition-colors">
                         <td className="py-3 px-4 font-semibold text-text-primary">{pm.method}</td>
                         <td className="py-3 px-4 text-center font-bold text-primary-accent">{pm.count}</td>
                         <td className="py-3 px-4 text-right font-extrabold text-emerald-400">₹{pm.amount.toLocaleString('en-IN')}</td>
@@ -1083,7 +1082,7 @@ export const Accounts: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-border-custom/50">
                   {monthlySummary && monthlySummary.map(m => (
-                    <tr key={m.month_number} className="hover:bg-secondary-bg/70 transition-colors">
+                    <tr key={m.month_number} className="hover:bg-slate-900/40 transition-colors">
                       <td className="py-3 px-4 font-bold text-text-primary">{m.month}</td>
                       <td className="py-3 px-4 text-center font-extrabold text-primary-accent">{m.sales_count}</td>
                       <td className="py-3 px-4 text-right font-extrabold text-text-primary">
@@ -1122,7 +1121,7 @@ export const Accounts: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-border-custom/50">
                   {yearlySummary && yearlySummary.map(y => (
-                    <tr key={y.year} className="hover:bg-secondary-bg/70 transition-colors">
+                    <tr key={y.year} className="hover:bg-slate-900/40 transition-colors">
                       <td className="py-3 px-4 font-bold text-text-primary">{y.year}</td>
                       <td className="py-3 px-4 text-center font-extrabold text-purple-400">{y.sales_count}</td>
                       <td className="py-3 px-4 text-right font-extrabold text-text-primary">
@@ -1158,7 +1157,7 @@ export const Accounts: React.FC = () => {
               </div>
               <button
                 onClick={() => setPaymentModalSale(null)}
-                className="p-1 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+                className="p-1 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

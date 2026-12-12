@@ -519,7 +519,7 @@ export const ClientWorkModule: React.FC = () => {
                   <select
                     value={filterType}
                     onChange={e => setFilterType(e.target.value)}
-                    className="h-9 text-[11px] font-bold px-3 bg-secondary-bg border border-border-custom hover:border-primary-accent/40 rounded-xl text-text-primary outline-none cursor-pointer transition-all"
+                    className="h-9 text-[11px] font-bold px-3 bg-secondary-bg border border-border-custom hover:border-slate-700/60 rounded-xl text-text-primary outline-none cursor-pointer transition-all"
                   >
                     <option value="All">All Types</option>
                     <option value="Service">Service</option>
@@ -533,7 +533,7 @@ export const ClientWorkModule: React.FC = () => {
                   <select
                     value={filterStatus}
                     onChange={e => setFilterStatus(e.target.value)}
-                    className="h-9 text-[11px] font-bold px-3 bg-secondary-bg border border-border-custom hover:border-primary-accent/40 rounded-xl text-text-primary outline-none cursor-pointer transition-all"
+                    className="h-9 text-[11px] font-bold px-3 bg-secondary-bg border border-border-custom hover:border-slate-700/60 rounded-xl text-text-primary outline-none cursor-pointer transition-all"
                   >
                     <option value="All">All Statuses</option>
                     <option value="Pending">Pending</option>
@@ -605,12 +605,12 @@ export const ClientWorkModule: React.FC = () => {
                   return (
                     <div key={record.id} className="relative group">
                       {/* Timeline Node */}
-                      <div className="absolute -left-[42px] top-4 bg-secondary-bg border-2 border-primary-accent rounded-full h-5 w-5 flex items-center justify-center transition-transform group-hover:scale-110">
+                      <div className="absolute -left-[42px] top-4 bg-slate-900 border-2 border-primary-accent rounded-full h-5 w-5 flex items-center justify-center transition-transform group-hover:scale-110">
                         <div className="h-2 w-2 bg-primary-accent rounded-full" />
                       </div>
 
                       {/* Content Card */}
-                      <Card className="bg-card-bg border-border-custom hover:border-primary-accent/40 shadow-sm transition-all duration-300">
+                      <Card className="bg-card-bg border-border-custom hover:border-slate-700/60 shadow-sm transition-all duration-300">
                         <CardContent className="p-5 space-y-4">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div className="flex flex-wrap items-center gap-3">
@@ -643,7 +643,7 @@ export const ClientWorkModule: React.FC = () => {
                             <div className="flex items-center gap-2 self-end">
                               <button
                                 onClick={() => handleOpenModal(record)}
-                                className="flex items-center gap-1 px-2.5 py-1 text-[10px] font-semibold text-text-secondary hover:text-text-primary bg-card-bg hover:bg-secondary-bg border border-border-custom rounded-lg transition-colors cursor-pointer"
+                                className="flex items-center gap-1 px-2.5 py-1 text-[10px] font-semibold text-text-secondary hover:text-text-primary bg-secondary-bg hover:bg-slate-800 border border-border-custom rounded-lg transition-colors cursor-pointer"
                               >
                                 <Edit3 className="h-3 w-3" /> Edit
                               </button>

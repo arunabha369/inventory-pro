@@ -145,7 +145,7 @@ export const PartsBillDetails: React.FC = () => {
           <button
             onClick={() => navigate(-1)}
             aria-label="Back"
-            className="p-2 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-xl transition-colors cursor-pointer border border-border-custom"
+            className="p-2 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-xl transition-colors cursor-pointer border border-border-custom"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
@@ -162,7 +162,7 @@ export const PartsBillDetails: React.FC = () => {
           <Button
             variant="secondary"
             onClick={() => setIsBillSlipOpen(true)}
-            className="font-bold text-xs cursor-pointer border border-border-custom hover:bg-secondary-bg"
+            className="font-bold text-xs cursor-pointer border border-border-custom hover:bg-slate-800"
             leftIcon={<FileText className="h-4 w-4 text-primary-accent" />}
           >
             Bill PDF / Print
@@ -171,7 +171,7 @@ export const PartsBillDetails: React.FC = () => {
             <Button
               variant="secondary"
               onClick={() => setIsCancelOpen(true)}
-              className="font-bold text-xs cursor-pointer border border-border-custom hover:bg-secondary-bg"
+              className="font-bold text-xs cursor-pointer border border-border-custom hover:bg-slate-800"
               leftIcon={<Ban className="h-4 w-4 text-rose-400" />}
             >
               Cancel Bill
@@ -327,7 +327,7 @@ export const PartsBillDetails: React.FC = () => {
               <button
                 onClick={() => setIsPaymentOpen(false)}
                 aria-label="Close"
-                className="p-1 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+                className="p-1 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

@@ -68,50 +68,28 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-primary-bg text-text-primary">
+    <div className="min-h-screen w-full bg-primary-bg text-text-primary font-[Inter,ui-sans-serif]">
       {/* Google Fonts — move these links into your index.html instead if you'd rather not inject them here */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
-        .font-display { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; }
+        .{ font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; }
       `}</style>
 
       <div className="flex min-h-screen w-full">
         {/* ================= LEFT: HERO PANEL ================= */}
-        <div className="relative hidden lg:flex lg:w-[52%] xl:w-[56%] overflow-hidden bg-[#0b0a1f]">
-          <div className="absolute inset-0 bg-[radial-gradient(800px_500px_at_20%_20%,rgba(141,112,255,0.55),transparent_60%),radial-gradient(700px_500px_at_90%_80%,rgba(236,72,153,0.35),transparent_60%),radial-gradient(500px_400px_at_70%_10%,rgba(56,189,248,0.30),transparent_60%)]" />
+        <div className="relative hidden lg:flex lg:w-[52%] xl:w-[56%] overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,#1E3A8A_0%,#0A1330_55%,#050810_100%)]" />
           <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
           {/* Tonal wash so the palette matches the console, plus legibility gradient */}
-          <div className="absolute inset-0 bg-linear-to-br from-[#140b3a]/60 via-transparent to-[#05040f]/80" />
-          <div className="absolute inset-0 bg-linear-to-t from-[#05040f] via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-br from-[#0A1330]/70 via-[#0A1330]/30 to-[#050810]/80" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#070B14] via-transparent to-transparent" />
 
-
-          {/* Hero copy and a live-looking preview card */}
-          <div className="relative z-10 flex w-full flex-col justify-between p-12 text-white">
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/70">
-              <Route className="h-3.5 w-3.5 text-[#c4b5fd]" />
-              Dealer Operating System
+          {/* single minimal tag, bottom-left — this is an internal admin console, not a marketing page */}
+          <div className="relative z-10 mt-auto p-10 pt-0">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8A93A6]">
+              <Route className="h-3.5 w-3.5 text-[#F5A524]" />
+              Admin Console
             </div>
-            <div className="max-w-md">
-              <h1 className="text-4xl xl:text-5xl font-extrabold leading-[1.05] tracking-tight">
-                Every vehicle, battery and rupee, <span className="bg-linear-to-r from-[#c4b5fd] via-[#f0abfc] to-[#7dd3fc] bg-clip-text text-transparent">in one place.</span>
-              </h1>
-              <p className="mt-4 text-sm leading-relaxed text-white/70">
-                Stock by chassis, spare parts, batteries, bookings, invoices and EMI collections for your electric vehicle dealership.
-              </p>
-              <div className="mt-8 grid grid-cols-3 gap-3">
-                {[
-                  { k: 'Chassis-level', v: 'Stock' },
-                  { k: 'GST-ready', v: 'Invoices' },
-                  { k: 'Monthly', v: 'EMI plans' },
-                ].map(item => (
-                  <div key={item.v} className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
-                    <p className="text-[10px] uppercase tracking-[0.14em] text-white/50">{item.k}</p>
-                    <p className="mt-1 text-sm font-bold">{item.v}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p className="text-[11px] text-white/40">Internal admin console</p>
           </div>
         </div>
 
@@ -123,19 +101,19 @@ export const Login: React.FC = () => {
           <div className="relative z-10 w-full max-w-sm mx-auto">
             {/* mobile-only brand mark, since the hero panel is hidden below lg */}
             <div className="mb-10 flex items-center gap-2.5 lg:hidden">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg brand-gradient text-white font-display font-bold">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F5A524] text-[#070B14] font-bold">
                 A
               </div>
-              <span className="font-display font-semibold tracking-tight">
+              <span className="font-semibold tracking-tight">
                 Inventory Pro
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-accent mb-3">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5A524] mb-3">
               <Sparkles className="h-3.5 w-3.5" />
               Admin sign in
             </div>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-text-primary mb-2">
+            <h2 className="text-2xl font-semibold tracking-tight text-text-primary mb-2">
               Welcome back to the yard
             </h2>
             <p className="text-sm text-text-secondary mb-8">
@@ -143,7 +121,7 @@ export const Login: React.FC = () => {
             </p>
 
             {formError && (
-              <div className="w-full bg-red-500/10 border border-red-500/25 rounded-xl p-3.5 flex gap-2.5 text-xs text-danger font-medium mb-6">
+              <div className="w-full bg-red-500/10 border border-red-500/25 rounded-xl p-3.5 flex gap-2.5 text-xs text-red-300 font-medium mb-6">
                 <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" />
                 <div className="leading-relaxed">{formError}</div>
               </div>
@@ -185,7 +163,7 @@ export const Login: React.FC = () => {
                   type="button"
                   onClick={handleForgotPassword}
                   disabled={isLoading}
-                  className="text-primary-accent hover:underline transition-colors cursor-pointer"
+                  className="text-[#F5A524] hover:text-[#FBBF24] transition-colors cursor-pointer"
                 >
                   Forgot password?
                 </button>
@@ -194,14 +172,14 @@ export const Login: React.FC = () => {
               <Button
                 type="submit"
                 variant="primary"
-                className="w-full h-12 text-sm font-semibold mt-2 active:scale-[0.99] transition-transform"
+                className="w-full h-12 text-sm font-semibold mt-2 bg-[#F5A524] hover:bg-[#FBBF24] text-[#070B14] border-none shadow-lg shadow-[#F5A524]/20 active:scale-[0.99] transition-transform"
                 isLoading={isLoading}
               >
                 Sign in
               </Button>
             </form>
 
-            <p className="mt-10 text-center text-[11px] tracking-widest font-semibold text-text-secondary/60 uppercase">
+            <p className="mt-10 text-center text-[11px] tracking-widest font-semibold text-[#3D465C] uppercase">
               Inventory Pro &copy; {new Date().getFullYear()}
             </p>
           </div>

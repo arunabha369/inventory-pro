@@ -12,11 +12,11 @@ import {
   X,
   Wrench,
   Receipt,
+  BarChart3,
   Boxes,
   Cog,
   BatteryCharging,
-  CalendarClock,
-  BarChart3
+  CalendarClock
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -35,44 +35,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onLogoutClick,
   businessSettings,
 }) => {
-  const navGroups = [
-    {
-      title: 'Overview',
-      items: [
-        { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-        { label: 'Reports', path: '/reports', icon: BarChart3 },
-      ],
-    },
-    {
-      title: 'Inventory',
-      items: [
-        { label: 'Vehicles', path: '/cars', icon: Car },
-        { label: 'Stock Center', path: '/stock', icon: Boxes },
-        { label: 'Spare Parts', path: '/parts', icon: Cog },
-        { label: 'Batteries', path: '/batteries', icon: BatteryCharging },
-      ],
-    },
-    {
-      title: 'Sales',
-      items: [
-        { label: 'Clients', path: '/clients', icon: Users },
-        { label: 'Enquiries', path: '/enquiries', icon: Inbox },
-        { label: 'Appointments', path: '/appointments', icon: Calendar },
-        { label: 'Accounts', path: '/accounts', icon: Receipt },
-        { label: 'EMI Plans', path: '/emi', icon: CalendarClock },
-      ],
-    },
-    {
-      title: 'Service',
-      items: [{ label: 'Client Work', path: '/client-work', icon: Wrench }],
-    },
-    {
-      title: 'System',
-      items: [
-        { label: 'Settings', path: '/settings', icon: Settings },
-        { label: 'Profile', path: '/profile', icon: User },
-      ],
-    },
+  const navItems = [
+    { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+    { label: 'Reports', path: '/reports', icon: BarChart3 },
+    { label: 'Auto Inventory', path: '/cars', icon: Car },
+    { label: 'Stock Center', path: '/stock', icon: Boxes },
+    { label: 'Spare Parts', path: '/parts', icon: Cog },
+    { label: 'Batteries', path: '/batteries', icon: BatteryCharging },
+    { label: 'Clients', path: '/clients', icon: Users },
+    { label: 'Appointments', path: '/appointments', icon: Calendar },
+    { label: 'Enquiries', path: '/enquiries', icon: Inbox },
+    { label: 'Client Work', path: '/client-work', icon: Wrench },
+    { label: 'Accounts', path: '/accounts', icon: Receipt },
+    { label: 'EMI Plans', path: '/emi', icon: CalendarClock },
+    { label: 'Settings', path: '/settings', icon: Settings },
+    { label: 'Profile', path: '/profile', icon: User },
   ];
 
   const getInitials = (name: string) => {
@@ -83,9 +60,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-secondary-bg/95 backdrop-blur-xl border-r border-border-custom text-text-primary">
+    <div className="flex flex-col h-full bg-secondary-bg border-r border-border-custom text-text-primary">
       {/* Brand Header */}
-      <div className="flex items-center justify-between px-5 h-16 border-b border-border-custom">
+      <div className="flex items-center justify-between px-6 py-6 border-b border-border-custom">
         <div className="flex items-center gap-3">
           {businessSettings?.logo ? (
             <img
@@ -94,7 +71,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="h-10 w-10 object-contain rounded-xl"
             />
           ) : (
-            <div className="flex items-center justify-center h-10 w-10 brand-gradient text-white rounded-xl shadow-lg shadow-primary-accent/30">
+            <div className="flex items-center justify-center h-10 w-10 bg-primary-accent text-white rounded-xl shadow-md shadow-blue-500/20">
               <span className="font-extrabold text-lg tracking-wider">
                 {getInitials(businessSettings?.business_name || '')}
               </span>
@@ -110,57 +87,47 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Mobile close button */}
         <button
           onClick={onMobileClose}
-          className="lg:hidden p-1.5 hover:bg-card-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+          className="lg:hidden p-1.5 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
       </div>
 
       {/* Nav Menu */}
-      <nav className="flex-1 px-3 py-4 overflow-y-auto space-y-5">
-        {navGroups.map(group => (
-          <div key={group.title}>
-            <p className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-text-secondary/70">{group.title}</p>
-            <div className="space-y-0.5">
-              {group.items.map(item => (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  onClick={onMobileClose}
-                  className={({ isActive }) => `
-                    relative flex items-center gap-3 px-3 h-10 rounded-xl text-[13px] font-semibold transition-all duration-200 group
-                    ${isActive
-                      ? 'bg-primary-soft text-primary-accent'
-                      : 'text-text-secondary hover:text-text-primary hover:bg-card-bg'
-                    }
-                  `}
-                >
-                  {({ isActive }) => (
-                    <>
-                      {isActive && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full brand-gradient" />}
-                      <span className={`flex h-7 w-7 items-center justify-center rounded-lg transition-all duration-200 ${isActive ? 'brand-gradient text-white shadow-md shadow-primary-accent/30' : 'text-text-secondary group-hover:text-text-primary'}`}>
-                        <item.icon className="h-[15px] w-[15px]" />
-                      </span>
-                      <span>{item.label}</span>
-                    </>
-                  )}
-                </NavLink>
-              ))}
-            </div>
-          </div>
+      <nav className="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+        {navItems.map(item => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            onClick={onMobileClose}
+            className={({ isActive }) => `
+              flex items-center gap-3 px-4 h-11 rounded-xl text-sm font-medium transition-all duration-200 group
+              ${isActive 
+                ? 'bg-primary-accent text-white shadow-lg shadow-blue-500/10' 
+                : 'text-text-secondary hover:text-text-primary hover:bg-slate-800/60'
+              }
+            `}
+          >
+            {({ isActive }) => (
+              <>
+                <item.icon className={`h-5 w-5 transition-transform duration-300 group-hover:scale-110 ${isActive ? 'text-white' : 'text-text-secondary group-hover:text-text-primary'}`} />
+                <span>{item.label}</span>
+              </>
+            )}
+          </NavLink>
         ))}
       </nav>
 
       {/* Footer / Logout */}
-      <div className="p-3 border-t border-border-custom">
+      <div className="p-4 border-t border-border-custom bg-slate-950/20">
         <button
           onClick={() => {
             onMobileClose();
             onLogoutClick();
           }}
-          className="flex items-center gap-3 px-3 w-full h-10 rounded-xl text-[13px] font-semibold text-danger hover:bg-danger/10 transition-all duration-200 group cursor-pointer"
+          className="flex items-center gap-3 px-4 w-full h-12 rounded-xl text-sm font-medium text-danger hover:bg-red-500/10 transition-all duration-200 group cursor-pointer"
         >
-          <LogOut className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <LogOut className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
           <span>Logout</span>
         </button>
       </div>

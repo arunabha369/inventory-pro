@@ -82,10 +82,10 @@ const CreatePlanModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
       <div className="mt-5 overflow-hidden rounded-2xl brand-gradient p-[1px]">
         <div className="grid grid-cols-2 gap-4 rounded-[15px] bg-card-bg p-5 sm:grid-cols-4">
-          <div><p className="kpi-label">Principal</p><p className="mt-1 font-display text-lg font-bold">{inr(sale?.outstanding || 0)}</p></div>
-          <div><p className="kpi-label">Monthly EMI</p><p className="mt-1 font-display text-lg font-bold text-gradient">{inr(preview.emi)}</p></div>
-          <div><p className="kpi-label">Interest</p><p className="mt-1 font-display text-lg font-bold">{inr(preview.totalInterest)}</p></div>
-          <div><p className="kpi-label">Last EMI</p><p className="mt-1 font-display text-lg font-bold">{Number(tenure) ? fmtDate(addMonths(firstDue, Number(tenure) - 1)) : '—'}</p></div>
+          <div><p className="kpi-label">Principal</p><p className="mt-1 text-lg font-bold">{inr(sale?.outstanding || 0)}</p></div>
+          <div><p className="kpi-label">Monthly EMI</p><p className="mt-1 text-lg font-bold text-gradient">{inr(preview.emi)}</p></div>
+          <div><p className="kpi-label">Interest</p><p className="mt-1 text-lg font-bold">{inr(preview.totalInterest)}</p></div>
+          <div><p className="kpi-label">Last EMI</p><p className="mt-1 text-lg font-bold">{Number(tenure) ? fmtDate(addMonths(firstDue, Number(tenure) - 1)) : '—'}</p></div>
         </div>
       </div>
       {sale && <p className="mt-3 text-xs text-text-secondary">The invoice's due date moves to the last EMI date. The final instalment absorbs any rounding.</p>}
@@ -152,12 +152,12 @@ const PlanCard: React.FC<{ plan: EmiPlan; onPay: (i: EmiInstallment) => void; on
     <div className="surface overflow-hidden">
       <div className="p-5">
         <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl brand-gradient font-display text-sm font-bold text-white shadow-lg shadow-primary-accent/20">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl brand-gradient text-sm font-bold text-white shadow-lg shadow-primary-accent/20">
             {plan.client_name.split(' ').map(s => s[0]).slice(0, 2).join('')}
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="font-display text-base font-bold">{plan.client_name}</p>
+              <p className="text-base font-bold">{plan.client_name}</p>
               {overdue.length > 0 ? <Badge tone="rose" dot>{overdue.length} overdue</Badge> : next ? <Badge tone={stateBadge[nextState].tone} dot>{stateBadge[nextState].label}</Badge> : <Badge tone="emerald" dot>Closed</Badge>}
             </div>
             <p className="mt-0.5 text-xs text-text-secondary">
@@ -311,7 +311,7 @@ export const EmiPlans: React.FC = () => {
 
         <div className="surface h-fit overflow-hidden xl:sticky xl:top-24">
           <div className="border-b border-border-custom px-5 py-4">
-            <p className="font-display text-base font-bold">Collect next</p>
+            <p className="text-base font-bold">Collect next</p>
             <p className="text-xs text-text-secondary">Overdue and due within a month</p>
           </div>
           {stats.upcoming.length === 0 ? (

@@ -12,8 +12,8 @@ export const Card: React.FC<CardProps> = ({
 }) => {
   return (
     <div
-      className={`bg-card-bg border border-border-custom rounded-2xl overflow-hidden shadow-card transition-all duration-300
-        ${hoverEffect ? 'hover:shadow-pop hover:border-primary-accent/40 hover:-translate-y-0.5 cursor-pointer' : ''}
+      className={`bg-card-bg border border-border-custom rounded-2xl overflow-hidden shadow-sm transition-all duration-300
+        ${hoverEffect ? 'hover:shadow-md hover:border-slate-600 hover:-translate-y-0.5 cursor-pointer' : ''}
         ${className}`}
       {...props}
     >
@@ -48,7 +48,7 @@ export const CardTitle: React.FC<CardTitleProps> = ({
 }) => {
   return (
     <h3
-      className={`text-base font-bold tracking-tight text-text-primary ${className}`}
+      className={`text-lg font-bold text-text-primary ${className}`}
       {...props}
     >
       {children}
@@ -79,7 +79,7 @@ export const CardFooter: React.FC<CardFooterProps> = ({
 }) => {
   return (
     <div
-      className={`px-6 py-4 bg-secondary-bg/60 border-t border-border-custom flex items-center justify-end gap-3 ${className}`}
+      className={`px-6 py-4 bg-slate-900/40 border-t border-border-custom flex items-center justify-end gap-3 ${className}`}
       {...props}
     >
       {children}

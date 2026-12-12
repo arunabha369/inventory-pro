@@ -14,7 +14,7 @@ const Panel: React.FC<{ title: string; subtitle?: string; action?: React.ReactNo
   <section className={`surface p-5 sm:p-6 ${className}`}>
     <div className="mb-5 flex items-start justify-between gap-3">
       <div>
-        <h2 className="font-display text-base font-bold text-text-primary">{title}</h2>
+        <h2 className="text-base font-bold text-text-primary">{title}</h2>
         {subtitle && <p className="mt-0.5 text-xs text-text-secondary">{subtitle}</p>}
       </div>
       {action}

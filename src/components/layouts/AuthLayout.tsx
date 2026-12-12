@@ -45,7 +45,7 @@ export const AuthLayout: React.FC = () => {
       <div className="min-h-screen bg-primary-bg flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="h-10 w-10 border-2 border-primary-accent border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs text-text-secondary font-semibold uppercase tracking-wider">Loading your console...</p>
+          <p className="text-xs text-text-secondary font-semibold uppercase tracking-wider">Syncing secure console...</p>
         </div>
       </div>
     );
@@ -75,10 +75,8 @@ export const AuthLayout: React.FC = () => {
         />
 
         {/* Content body */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-          <div className="mx-auto w-full max-w-[1500px] animate-fade-in">
-            <Outlet />
-          </div>
+        <main className="flex-1 overflow-y-auto p-6 md:p-8">
+          <Outlet />
         </main>
       </div>
 

@@ -712,7 +712,7 @@ export const ClientForm: React.FC = () => {
                               <p className="font-bold text-text-primary text-xs truncate">{s.car_brand} {s.car_model}</p>
                               <p className="text-[10px] text-text-secondary font-mono">VIN: {s.chassis_number}</p>
                             </div>
-                            <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-secondary-bg text-emerald-400 border border-border-custom shrink-0">
+                            <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-emerald-400 border border-border-custom shrink-0">
                               {idx === 0 ? 'Primary' : `Vehicle #${idx + 1}`}
                             </span>
                           </div>

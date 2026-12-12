@@ -19,17 +19,8 @@ import {
   UserPlus,
   CalendarPlus,
   MessageSquare,
-  Image as ImageIcon,
-  Wallet,
-  HandCoins,
-  Boxes,
-  AlertTriangle,
-  BarChart3
+  Image as ImageIcon
 } from 'lucide-react';
-import { StatTile } from '../components/ui/kit';
-import { MonthlyBars } from '../components/reports/ReportCharts';
-import { reportService } from '../services/reportService';
-import { inrShort } from '../utils/inventory';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { DonutChart, LineChart, BarChart } from '../components/dashboard/DashboardCharts';
@@ -45,9 +36,9 @@ export const Dashboard: React.FC = () => {
     queryFn: dashboardService.getStats
   });
 
-  const { data: report } = useQuery({
-    queryKey: ['business-report', 6],
-    queryFn: () => reportService.getBusinessReport(6)
+  const { data: statusData, isError: statusError, refetch: refetchStatus } = useQuery({
+    queryKey: ['dashboard-status-chart'],
+    queryFn: dashboardService.getCarsByStatus
   });
 
   const { data: trendData, isError: trendError, refetch: refetchTrend } = useQuery({
@@ -77,6 +68,7 @@ export const Dashboard: React.FC = () => {
 
   const handleRetryAll = () => {
     refetchStats();
+    refetchStatus();
     refetchTrend();
     refetchEnquiries();
     refetchActivities();
@@ -87,6 +79,7 @@ export const Dashboard: React.FC = () => {
   // Check if any error occurred
   const hasErrors =
     statsError ||
+    statusError ||
     trendError ||
     enquiriesError ||
     activitiesError ||
@@ -97,14 +90,14 @@ export const Dashboard: React.FC = () => {
     return (
       <div className="h-[75vh] flex flex-col items-center justify-center text-center p-6 bg-card-bg/40 border border-border-custom rounded-2xl">
         <div className="h-12 w-12 bg-danger/10 text-danger rounded-xl flex items-center justify-center mb-4">
-          <RefreshCw className="h-6 w-6" />
+          <RefreshCw className="h-6 w-6 animate-spin-slow" />
         </div>
-        <h3 className="text-lg font-bold text-text-primary">The dashboard could not load</h3>
+        <h3 className="text-lg font-bold text-text-primary">Dashboard Sync Failure</h3>
         <p className="text-sm text-text-secondary max-w-sm mt-2 leading-relaxed">
-          Check your internet connection, then try again.
+          We encountered a connection issue while fetching real-time database nodes. Please check your network environment.
         </p>
         <Button variant="secondary" size="sm" onClick={handleRetryAll} className="mt-6 flex items-center gap-2">
-          <RefreshCw className="h-4 w-4" /> Try again
+          <RefreshCw className="h-4 w-4" /> Retry Connection
         </Button>
       </div>
     );
@@ -144,36 +137,16 @@ export const Dashboard: React.FC = () => {
     }
   };
 
-  const greeting = () => {
-    const h = new Date().getHours();
-    return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-  };
-
-  const miniTone: Record<'violet' | 'emerald' | 'amber' | 'sky' | 'rose', string> = {
-    violet: 'bg-violet-500/12 text-violet-600 dark:text-violet-300',
-    emerald: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-300',
-    amber: 'bg-amber-500/14 text-amber-600 dark:text-amber-300',
-    sky: 'bg-sky-500/12 text-sky-600 dark:text-sky-300',
-    rose: 'bg-rose-500/12 text-rose-600 dark:text-rose-300'
-  };
-
-  const unitTotal = (stats?.availableCars || 0) + (stats?.reservedCars || 0) + (stats?.soldCars || 0) || 1;
-  const unitStatus = [
-    { name: 'Available', value: stats?.availableCars || 0, color: '#10b981' },
-    { name: 'Reserved', value: stats?.reservedCars || 0, color: '#f59e0b' },
-    { name: 'Sold', value: stats?.soldCars || 0, color: '#7c5cff' }
-  ].map(d => ({ ...d, percentage: Math.round((d.value / unitTotal) * 100) }));
-
   // Mock skeleton layouts
   const cardSkeleton = (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {[...Array(8)].map((_, i) => (
         <div key={i} className="h-[108px] bg-card-bg/40 border border-border-custom rounded-2xl animate-pulse p-5 flex justify-between items-center">
           <div className="space-y-2 flex-1">
-            <div className="h-3 bg-secondary-bg rounded w-2/3" />
-            <div className="h-7 bg-secondary-bg rounded w-1/2" />
+            <div className="h-3 bg-slate-800 rounded w-2/3" />
+            <div className="h-7 bg-slate-800 rounded w-1/2" />
           </div>
-          <div className="h-10 w-10 bg-secondary-bg rounded-xl" />
+          <div className="h-10 w-10 bg-slate-800 rounded-xl" />
         </div>
       ))}
     </div>
@@ -183,9 +156,9 @@ export const Dashboard: React.FC = () => {
     <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
       {[...Array(3)].map((_, i) => (
         <div key={i} className="h-[320px] bg-card-bg/40 border border-border-custom rounded-2xl animate-pulse p-6 flex flex-col justify-between">
-          <div className="h-5 bg-secondary-bg rounded w-1/3" />
-          <div className="h-[180px] bg-secondary-bg rounded-xl" />
-          <div className="h-3 bg-secondary-bg rounded w-1/2" />
+          <div className="h-5 bg-slate-800 rounded w-1/3" />
+          <div className="h-[180px] bg-slate-800/40 rounded-xl" />
+          <div className="h-3 bg-slate-800 rounded w-1/2" />
         </div>
       ))}
     </div>
@@ -195,10 +168,10 @@ export const Dashboard: React.FC = () => {
     <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
       {[...Array(3)].map((_, i) => (
         <div key={i} className="h-[380px] bg-card-bg/40 border border-border-custom rounded-2xl animate-pulse p-6 space-y-4">
-          <div className="h-5 bg-secondary-bg rounded w-1/3" />
+          <div className="h-5 bg-slate-800 rounded w-1/3" />
           <div className="space-y-3">
             {[...Array(4)].map((_, j) => (
-              <div key={j} className="h-12 bg-secondary-bg rounded-xl" />
+              <div key={j} className="h-12 bg-slate-800/60 rounded-xl" />
             ))}
           </div>
         </div>
@@ -209,30 +182,52 @@ export const Dashboard: React.FC = () => {
   return (
     <div className="space-y-8 animate-fade-in">
       
-      {/* Welcome and quick actions */}
-      <section className="relative overflow-hidden rounded-3xl brand-gradient p-[1px] shadow-pop">
-        <div className="relative overflow-hidden rounded-[23px] bg-card-bg px-6 py-6 sm:px-8">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-primary-accent/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-28 right-40 h-56 w-56 rounded-full bg-pink-500/10 blur-3xl" />
-          <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <p className="kpi-label text-primary-accent">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-              <h1 className="page-title mt-1.5">{greeting()}, welcome back</h1>
-              <p className="mt-1.5 max-w-xl text-sm text-text-secondary">
-                {report
-                  ? <>You have <span className="font-semibold text-text-primary">{stats?.availableCars ?? 0} vehicles</span> ready to sell, <span className="font-semibold text-text-primary">{inrShort(report.totals.outstanding)}</span> still owed by customers and <span className="font-semibold text-text-primary">{(report.stock.lowVehicleModels + report.stock.lowParts)} low stock alerts</span>.</>
-                  : 'Here is how the dealership is doing today.'}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Button size="sm" leftIcon={<Plus className="h-4 w-4" />} onClick={() => navigate('/cars/add')}>Add vehicle</Button>
-              <Button variant="secondary" size="sm" leftIcon={<UserPlus className="h-4 w-4" />} onClick={() => navigate('/clients/add')}>Add client</Button>
-              <Button variant="secondary" size="sm" leftIcon={<CalendarPlus className="h-4 w-4" />} onClick={() => navigate('/appointments/add')}>Book appointment</Button>
-              <Button variant="ghost" size="sm" leftIcon={<BarChart3 className="h-4 w-4" />} onClick={() => navigate('/reports')}>Reports</Button>
-            </div>
-          </div>
+      {/* Header and Quick Actions Section */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h1 className="text-2xl font-black text-text-primary tracking-tight">OS Dashboard</h1>
+          <p className="text-xs text-text-secondary mt-1">Real-time telemetry and management controls.</p>
         </div>
-      </section>
+
+        {/* Quick Actions Panel */}
+        <div className="flex items-center gap-3 overflow-x-auto pb-1 md:pb-0">
+          <Button
+            variant="secondary"
+            size="sm"
+            leftIcon={<Plus className="h-4 w-4 text-primary-accent" />}
+            onClick={() => navigate('/cars?action=add')}
+            className="shrink-0"
+          >
+            Add Car
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            leftIcon={<Plus className="h-4 w-4 text-green-400" />}
+            onClick={() => navigate('/clients/add')}
+            className="shrink-0"
+          >
+            Add Client
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            leftIcon={<Plus className="h-4 w-4 text-purple-400" />}
+            onClick={() => navigate('/appointments/add')}
+            className="shrink-0"
+          >
+            Create Appointment
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate('/enquiries')}
+            className="shrink-0 text-text-secondary hover:text-text-primary"
+          >
+            View Enquiries
+          </Button>
+        </div>
+      </div>
 
       {/* Loading Skeletons */}
       {statsLoading ? (
@@ -243,101 +238,189 @@ export const Dashboard: React.FC = () => {
         </>
       ) : (
         <>
-          {/* Money and stock */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatTile label="Collected this month" value={report ? inrShort(report.totals.collectedThisMonth) : '—'} icon={<Wallet className="h-5 w-5" />} tone="emerald"
-              hint={report ? `${inrShort(report.totals.invoicedThisMonth)} invoiced this month` : undefined} onClick={() => navigate('/accounts')} />
-            <StatTile label="Still owed" value={report ? inrShort(report.totals.outstanding) : '—'} icon={<HandCoins className="h-5 w-5" />} tone="amber"
-              hint={report ? `${inrShort(report.totals.overdue)} past due date` : undefined} onClick={() => navigate('/accounts')} />
-            <StatTile label="Stock value" value={report ? inrShort(report.stock.vehicleValue + report.stock.partsValue) : '—'} icon={<Boxes className="h-5 w-5" />} tone="sky"
-              hint={report ? `${report.stock.vehicleUnits} vehicles and ${report.stock.partSkus} parts` : undefined} onClick={() => navigate('/stock')} />
-            <StatTile label="Low stock alerts" value={report ? report.stock.lowVehicleModels + report.stock.lowParts : '—'} icon={<AlertTriangle className="h-5 w-5" />}
-              tone={report && report.stock.lowVehicleModels + report.stock.lowParts > 0 ? 'rose' : 'emerald'}
-              hint={report ? `${report.stock.lowVehicleModels} vehicle models · ${report.stock.lowParts} parts` : undefined} onClick={() => navigate('/stock')} />
-          </div>
-
-          {/* Showroom today */}
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 2xl:grid-cols-8">
-            {[
-              { label: 'Vehicle models', value: stats?.totalCars, icon: <Car className="h-4 w-4" />, tone: 'violet' as const, to: '/cars' },
-              { label: 'Units available', value: stats?.availableCars, icon: <CheckCircle2 className="h-4 w-4" />, tone: 'emerald' as const, to: '/stock' },
-              { label: 'Units reserved', value: stats?.reservedCars, icon: <Clock className="h-4 w-4" />, tone: 'amber' as const, to: '/stock' },
-              { label: 'Units sold', value: stats?.soldCars, icon: <DollarSign className="h-4 w-4" />, tone: 'sky' as const, to: '/stock' },
-              { label: 'Clients', value: stats?.totalClients, icon: <Users className="h-4 w-4" />, tone: 'violet' as const, to: '/clients' },
-              { label: 'New enquiries', value: stats?.newEnquiries, icon: <Inbox className="h-4 w-4" />, tone: 'rose' as const, to: '/enquiries' },
-              { label: "Today's visits", value: stats?.todayAppointments, icon: <Calendar className="h-4 w-4" />, tone: 'sky' as const, to: '/appointments?filter=today' },
-              { label: 'Visits completed', value: stats?.completedAppointments, icon: <CalendarCheck className="h-4 w-4" />, tone: 'emerald' as const, to: '/appointments?filter=completed' }
-            ].map(t => (
-              <button key={t.label} onClick={() => navigate(t.to)}
-                className="surface group flex cursor-pointer items-center gap-3 p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-primary-accent/40 hover:shadow-pop">
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${miniTone[t.tone]}`}>{t.icon}</span>
-                <span className="min-w-0">
-                  <span className="block font-display text-lg font-extrabold leading-tight text-text-primary">{t.value ?? 0}</span>
-                  <span className="block truncate text-[11px] font-medium text-text-secondary">{t.label}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {/* Charts */}
-          <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-            <Card className="xl:col-span-2">
-              <CardHeader className="flex items-center justify-between">
-                <div>
-                  <CardTitle>Invoiced vs collected</CardTitle>
-                  <p className="mt-0.5 text-xs text-text-secondary">Vehicle sales, last 6 months</p>
+          {/* Statistics Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <Card hoverEffect onClick={() => navigate('/cars')} className="group">
+              <CardContent className="p-5 flex justify-between items-center h-full">
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-text-secondary tracking-wider">Total Cars</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-text-primary tracking-tight">{stats?.totalCars}</span>
+                    <span className="text-[10px] text-green-500 font-semibold flex items-center bg-green-500/10 px-1 py-0.5 rounded">
+                      <TrendingUp className="h-3 w-3 mr-0.5" /> +2
+                    </span>
+                  </div>
                 </div>
-                <Button variant="ghost" size="sm" rightIcon={<ArrowUpRight className="h-4 w-4" />} onClick={() => navigate('/reports')}>Full report</Button>
-              </CardHeader>
-              <CardContent>
-                {report ? <MonthlyBars data={report.months.map(m => ({ label: m.label, a: m.invoiced, b: m.collected }))} aLabel="Invoiced" bLabel="Collected" />
-                  : <div className="h-64 animate-pulse rounded-xl bg-secondary-bg" />}
+                <div className="h-11 w-11 bg-slate-900 border border-border-custom group-hover:border-slate-500 text-text-secondary group-hover:text-text-primary rounded-xl flex items-center justify-center transition-all duration-300">
+                  <Car className="h-5 w-5" />
+                </div>
               </CardContent>
             </Card>
 
-            <Card className="flex flex-col">
-              <CardHeader>
-                <CardTitle>Units by status</CardTitle>
-                <p className="mt-0.5 text-xs text-text-secondary">Every chassis in the system</p>
-              </CardHeader>
-              <CardContent className="flex flex-1 items-center justify-center">
-                <DonutChart data={unitStatus} />
+            <Card hoverEffect onClick={() => navigate('/cars?status=available')} className="group">
+              <CardContent className="p-5 flex justify-between items-center h-full">
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-text-secondary tracking-wider">Available Cars</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-text-primary tracking-tight">{stats?.availableCars}</span>
+                    <span className="text-[10px] text-text-secondary font-medium">Ready</span>
+                  </div>
+                </div>
+                <div className="h-11 w-11 bg-slate-900 border border-border-custom group-hover:border-slate-500 text-text-secondary group-hover:text-text-primary rounded-xl flex items-center justify-center transition-all duration-300">
+                  <CheckCircle2 className="h-5 w-5 text-blue-400" />
+                </div>
               </CardContent>
             </Card>
 
-            <Card className="flex h-[340px] flex-col xl:col-span-2">
-              <CardHeader className="flex items-center justify-between">
-                <CardTitle>Appointment trend</CardTitle>
-                <div className="flex items-center rounded-lg border border-border-custom bg-secondary-bg p-0.5">
+            <Card hoverEffect onClick={() => navigate('/cars?status=reserved')} className="group">
+              <CardContent className="p-5 flex justify-between items-center h-full">
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-text-secondary tracking-wider">Reserved Cars</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-text-primary tracking-tight">{stats?.reservedCars}</span>
+                    <span className="text-[10px] text-text-secondary font-medium">Holds</span>
+                  </div>
+                </div>
+                <div className="h-11 w-11 bg-slate-900 border border-border-custom group-hover:border-slate-500 text-text-secondary group-hover:text-text-primary rounded-xl flex items-center justify-center transition-all duration-300">
+                  <Clock className="h-5 w-5 text-warning" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card hoverEffect onClick={() => navigate('/cars?status=sold')} className="group">
+              <CardContent className="p-5 flex justify-between items-center h-full">
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-text-secondary tracking-wider">Sold Cars</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-text-primary tracking-tight">{stats?.soldCars}</span>
+                    <span className="text-[10px] text-text-secondary font-medium">Settled</span>
+                  </div>
+                </div>
+                <div className="h-11 w-11 bg-slate-900 border border-border-custom group-hover:border-slate-500 text-text-secondary group-hover:text-text-primary rounded-xl flex items-center justify-center transition-all duration-300">
+                  <DollarSign className="h-5 w-5 text-success" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card hoverEffect onClick={() => navigate('/clients')} className="group">
+              <CardContent className="p-5 flex justify-between items-center h-full">
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-text-secondary tracking-wider">Total Clients</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-text-primary tracking-tight">{stats?.totalClients}</span>
+                    <span className="text-[10px] text-text-secondary font-medium">Registered</span>
+                  </div>
+                </div>
+                <div className="h-11 w-11 bg-slate-900 border border-border-custom group-hover:border-slate-500 text-text-secondary group-hover:text-text-primary rounded-xl flex items-center justify-center transition-all duration-300">
+                  <Users className="h-5 w-5 text-green-400" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card hoverEffect onClick={() => navigate('/enquiries')} className="group">
+              <CardContent className="p-5 flex justify-between items-center h-full">
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-text-secondary tracking-wider">New Enquiries</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-text-primary tracking-tight">{stats?.newEnquiries}</span>
+                    <span className="text-[10px] text-blue-400 font-semibold bg-blue-500/10 px-1 py-0.5 rounded">Action required</span>
+                  </div>
+                </div>
+                <div className="h-11 w-11 bg-slate-900 border border-border-custom group-hover:border-slate-500 text-text-secondary group-hover:text-text-primary rounded-xl flex items-center justify-center transition-all duration-300">
+                  <Inbox className="h-5 w-5 text-blue-400" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card hoverEffect onClick={() => navigate('/appointments?filter=today')} className="group">
+              <CardContent className="p-5 flex justify-between items-center h-full">
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-text-secondary tracking-wider">Today's Appointments</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-text-primary tracking-tight">{stats?.todayAppointments}</span>
+                    <span className="text-[10px] text-text-secondary font-medium">Scheduled</span>
+                  </div>
+                </div>
+                <div className="h-11 w-11 bg-slate-900 border border-border-custom group-hover:border-slate-500 text-text-secondary group-hover:text-text-primary rounded-xl flex items-center justify-center transition-all duration-300">
+                  <Calendar className="h-5 w-5 text-purple-400" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card hoverEffect onClick={() => navigate('/appointments?filter=completed')} className="group">
+              <CardContent className="p-5 flex justify-between items-center h-full">
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-text-secondary tracking-wider">Completed Appts</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-text-primary tracking-tight">{stats?.completedAppointments}</span>
+                    <span className="text-[10px] text-green-500 font-medium">Done</span>
+                  </div>
+                </div>
+                <div className="h-11 w-11 bg-slate-900 border border-border-custom group-hover:border-slate-500 text-text-secondary group-hover:text-text-primary rounded-xl flex items-center justify-center transition-all duration-300">
+                  <CalendarCheck className="h-5 w-5 text-success" />
+                </div>
+              </CardContent>
+            </Card>
+
+          </div>
+
+          {/* Charts Section */}
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+            
+            {/* Chart 1: Cars by Status Donut */}
+            <Card className="flex flex-col h-[320px]">
+              <CardHeader className="h-14">
+                <CardTitle className="text-xs uppercase font-extrabold tracking-wider text-text-secondary">Cars by Status</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-1 flex items-center justify-center">
+                {statusData && <DonutChart data={statusData} />}
+              </CardContent>
+            </Card>
+
+            {/* Chart 2: Appointment Trend Spline */}
+            <Card className="flex flex-col h-[320px] xl:col-span-2">
+              <CardHeader className="h-14 flex items-center justify-between">
+                <CardTitle className="text-xs uppercase font-extrabold tracking-wider text-text-secondary flex items-center gap-1.5">
+                  Appointment Trend
+                </CardTitle>
+                {/* Days Filter */}
+                <div className="flex items-center bg-slate-900 border border-border-custom p-0.5 rounded-lg">
                   {([7, 30, 90] as const).map(d => (
                     <button
                       key={d}
                       onClick={() => setTrendDays(d)}
-                      className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-bold transition-all ${trendDays === d ? 'bg-card-bg text-text-primary shadow-card' : 'text-text-secondary hover:text-text-primary'}`}
+                      className={`px-2.5 py-1 text-[10px] font-bold rounded-md transition-all cursor-pointer ${trendDays === d ? 'bg-primary-accent text-white shadow-sm' : 'text-text-secondary hover:text-text-primary'}`}
                     >
                       {d}D
                     </button>
                   ))}
                 </div>
               </CardHeader>
-              <CardContent className="flex flex-1 items-center justify-center">
+              <CardContent className="flex-1 flex items-center justify-center">
                 {trendData && <LineChart data={trendData} />}
               </CardContent>
             </Card>
 
-            <Card className="flex h-[340px] flex-col">
-              <CardHeader className="flex items-center justify-between">
-                <CardTitle>Monthly enquiries</CardTitle>
+            {/* Chart 3: Monthly Enquiries Bar */}
+            <Card className="flex flex-col h-[320px] xl:col-span-3">
+              <CardHeader className="h-14 flex items-center justify-between">
+                <CardTitle className="text-xs uppercase font-extrabold tracking-wider text-text-secondary">Monthly Enquiries</CardTitle>
                 {enquiriesData && (
-                  <span className={`chip border-transparent ${enquiriesData.comparison.percentageChange.startsWith('-') ? 'bg-rose-500/10 text-rose-600 dark:text-rose-300' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'}`}>
-                    <TrendingUp className="h-3 w-3" /> {enquiriesData.comparison.percentageChange} vs last month
-                  </span>
+                  <div className="flex items-center gap-1 text-[10px] text-text-secondary font-bold">
+                    vs last month:{' '}
+                    <span className={`flex items-center font-black ${enquiriesData.comparison.percentageChange.startsWith('+') ? 'text-success' : 'text-danger'}`}>
+                      {enquiriesData.comparison.percentageChange}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
                 )}
               </CardHeader>
-              <CardContent className="flex flex-1 items-center justify-center">
+              <CardContent className="flex-1 flex items-center justify-center">
                 {enquiriesData && <BarChart data={enquiriesData.monthlyCounts} />}
               </CardContent>
             </Card>
+
           </div>
 
           {/* Widgets Grid */}
@@ -346,7 +429,7 @@ export const Dashboard: React.FC = () => {
             {/* Widget 1: Upcoming Appointments */}
             <Card className="h-[380px] flex flex-col">
               <CardHeader className="h-14">
-                <CardTitle >Upcoming Appointments</CardTitle>
+                <CardTitle className="text-xs uppercase font-extrabold tracking-wider text-text-secondary">Upcoming Appointments</CardTitle>
               </CardHeader>
               <CardContent className="flex-1 overflow-y-auto p-4 divide-y divide-border-custom">
                 {todayAppointments && todayAppointments.length === 0 ? (
@@ -362,14 +445,14 @@ export const Dashboard: React.FC = () => {
                     <div
                       key={app.id}
                       onClick={() => navigate(`/appointments?id=${app.id}`)}
-                      className="py-3 hover:bg-secondary-bg/70 px-3 rounded-xl transition-all duration-200 cursor-pointer flex items-center justify-between gap-4"
+                      className="py-3 hover:bg-slate-800/40 px-3 rounded-xl transition-all duration-200 cursor-pointer flex items-center justify-between gap-4"
                     >
                       <div className="space-y-1 truncate">
                         <p className="text-xs font-bold text-text-primary truncate">{app.client_name}</p>
                         <p className="text-[10px] text-text-secondary truncate">{app.car_name}</p>
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="text-[10px] bg-primary-soft text-primary-accent px-2 py-1 rounded-lg font-mono font-bold">
+                        <span className="text-[10px] bg-slate-900 border border-border-custom px-2 py-1 rounded-lg text-text-primary font-mono font-bold">
                           {app.time}
                         </span>
                       </div>
@@ -382,7 +465,7 @@ export const Dashboard: React.FC = () => {
             {/* Widget 2: Latest Enquiries */}
             <Card className="h-[380px] flex flex-col">
               <CardHeader className="h-14">
-                <CardTitle >Latest Enquiries</CardTitle>
+                <CardTitle className="text-xs uppercase font-extrabold tracking-wider text-text-secondary">Latest Enquiries</CardTitle>
               </CardHeader>
               <CardContent className="flex-1 overflow-y-auto p-4 divide-y divide-border-custom">
                 {latestEnquiries && latestEnquiries.length === 0 ? (
@@ -423,7 +506,7 @@ export const Dashboard: React.FC = () => {
             {/* Widget 3: Recent Activity Panel */}
             <Card className="h-[380px] flex flex-col">
               <CardHeader className="h-14">
-                <CardTitle >Recent Activity</CardTitle>
+                <CardTitle className="text-xs uppercase font-extrabold tracking-wider text-text-secondary">Recent Activity</CardTitle>
               </CardHeader>
               <CardContent className="flex-1 overflow-y-auto p-4 space-y-3">
                 {activities && activities.length === 0 ? (

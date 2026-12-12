@@ -151,7 +151,7 @@ const MoveModal: React.FC<{ part: Part; direction: 'in' | 'out'; onClose: () => 
         <Field label="Notes"><input className="field" value={notes} onChange={e => setNotes(e.target.value)} /></Field>
         <div className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm ${after < 0 ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300' : 'bg-secondary-bg text-text-secondary'}`}>
           <span>{after < 0 ? 'Not enough stock for this' : 'Stock after this'}</span>
-          <span className="font-display text-lg font-bold text-text-primary">{after} {part.unit}</span>
+          <span className="text-lg font-bold text-text-primary">{after} {part.unit}</span>
         </div>
       </div>
     </Modal>

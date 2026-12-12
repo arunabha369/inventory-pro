@@ -442,7 +442,7 @@ export const CarForm: React.FC = () => {
       <div className="flex items-center gap-3">
         <button
           onClick={() => navigate('/cars')}
-          className="p-2 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-xl transition-colors cursor-pointer"
+          className="p-2 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-xl transition-colors cursor-pointer"
         >
           <ArrowLeft className="h-4.5 w-4.5" />
         </button>
@@ -457,7 +457,7 @@ export const CarForm: React.FC = () => {
       </div>
 
       {/* Steps indicator */}
-      <div className="grid grid-cols-7 gap-2 border border-border-custom bg-secondary-bg/50 p-2 rounded-2xl overflow-x-auto">
+      <div className="grid grid-cols-7 gap-2 border border-border-custom bg-slate-900/40 p-2 rounded-2xl overflow-x-auto">
         {STEPS.map((step, idx) => {
           const Icon = step.icon;
           const isActive = idx === currentStep;
@@ -631,7 +631,7 @@ export const CarForm: React.FC = () => {
                       <div
                         onClick={() => setIsColorDropdownOpen(prev => !prev)}
                         className={`min-h-[48px] w-full bg-secondary-bg border ${
-                          errors.color ? 'border-danger' : isColorDropdownOpen ? 'border-primary-accent ring-1 ring-primary-accent' : 'border-border-custom hover:border-primary-accent/40'
+                          errors.color ? 'border-danger' : isColorDropdownOpen ? 'border-primary-accent ring-1 ring-primary-accent' : 'border-border-custom hover:border-slate-700'
                         } rounded-xl px-3 py-2 text-sm text-text-primary transition-all cursor-pointer flex items-center justify-between gap-2 flex-wrap`}
                       >
                         {/* Selected Color Chips */}
@@ -709,7 +709,7 @@ export const CarForm: React.FC = () => {
                                       className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                                         isSelected
                                           ? 'bg-primary-accent/20 text-primary-accent border border-primary-accent/40'
-                                          : 'text-text-primary hover:bg-secondary-bg/70'
+                                          : 'text-text-primary hover:bg-slate-800/60'
                                       }`}
                                     >
                                       <span>{color}</span>
@@ -816,7 +816,7 @@ export const CarForm: React.FC = () => {
                 <div
                   onDragOver={handleDragOver}
                   onDrop={handleDrop}
-                  className="border-2 border-dashed border-border-custom hover:border-primary-accent bg-secondary-bg/50 rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 relative group"
+                  className="border-2 border-dashed border-border-custom hover:border-primary-accent bg-slate-900/40 rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 relative group"
                 >
                   <input
                     type="file"
@@ -825,7 +825,7 @@ export const CarForm: React.FC = () => {
                     onChange={handleFileChange}
                     className="absolute inset-0 opacity-0 cursor-pointer"
                   />
-                  <div className="p-3.5 bg-secondary-bg rounded-2xl group-hover:scale-105 transition-transform duration-300">
+                  <div className="p-3.5 bg-slate-900 rounded-2xl group-hover:scale-105 transition-transform duration-300">
                     <Upload className="h-6 w-6 text-text-secondary group-hover:text-primary-accent" />
                   </div>
                   <h4 className="text-xs font-bold text-text-primary mt-4">Drag and drop images here</h4>
@@ -838,7 +838,7 @@ export const CarForm: React.FC = () => {
                     {previewUrls.map((url, idx) => {
                       const isFeatured = featuredIdx === idx;
                       return (
-                        <div key={url} className="relative aspect-video rounded-xl overflow-hidden group bg-secondary-bg border border-border-custom shadow">
+                        <div key={url} className="relative aspect-video rounded-xl overflow-hidden group bg-slate-900 border border-border-custom shadow">
                           <img src={url} alt="Gallery Preview" className="h-full w-full object-cover" />
                           
                           {/* Image controls overlay */}
@@ -923,7 +923,7 @@ export const CarForm: React.FC = () => {
                         key={item.val}
                         onClick={() => setValue('status', item.val)}
                         className={`border rounded-2xl p-5 cursor-pointer transition-all duration-300 flex flex-col justify-between min-h-[140px]
-                          ${isSelected ? `${item.color} ring-2 ring-offset-2 ring-offset-primary-bg` : 'border-border-custom bg-secondary-bg/50 text-text-secondary hover:bg-secondary-bg/70'}
+                          ${isSelected ? `${item.color} ring-2 ring-offset-2 ring-offset-primary-bg` : 'border-border-custom bg-slate-900/20 text-text-secondary hover:bg-slate-800/40'}
                         `}
                       >
                         <h4 className={`text-sm font-bold ${isSelected ? 'text-text-primary' : 'text-text-secondary'}`}>{item.title}</h4>
@@ -944,7 +944,7 @@ export const CarForm: React.FC = () => {
                 </div>
 
                 {/* Structured Review summary */}
-                <div className="bg-secondary-bg/50 border border-border-custom rounded-2xl p-6 space-y-4 text-xs">
+                <div className="bg-slate-900/40 border border-border-custom rounded-2xl p-6 space-y-4 text-xs">
                   <div className="grid grid-cols-2 gap-4 border-b border-border-custom pb-4">
                     <div>
                       <span className="text-[10px] font-bold uppercase text-text-secondary">Auto Brand & Model</span>

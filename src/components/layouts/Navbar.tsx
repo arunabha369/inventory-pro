@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (parts.length === 0) return { title: 'Dashboard', crumbs: [] };
     
     const labels: Record<string, string> = {
-      cars: 'Vehicles', stock: 'Stock Center', parts: 'Spare Parts', batteries: 'Batteries', emi: 'EMI Plans',
+      cars: 'Auto Inventory', stock: 'Stock Center', parts: 'Spare Parts', batteries: 'Batteries', emi: 'EMI Plans',
       reports: 'Reports', 'client-work': 'Client Work', accounts: 'Accounts', clients: 'Clients',
       enquiries: 'Enquiries', appointments: 'Appointments', settings: 'Settings', profile: 'Profile', dashboard: 'Dashboard'
     };
@@ -182,12 +182,12 @@ export const Navbar: React.FC<NavbarProps> = ({
     searchResults.enquiries.length > 0;
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between h-16 px-6 bg-primary-bg/70 backdrop-blur-xl border-b border-border-custom text-text-primary">
+    <header className="sticky top-0 z-30 flex items-center justify-between h-16 px-6 bg-primary-bg/85 backdrop-blur-md border-b border-border-custom text-text-primary">
       {/* Mobile Drawer Trigger & Breadcrumbs */}
       <div className="flex items-center gap-4">
         <button
           onClick={onMobileMenuOpen}
-          className="lg:hidden p-1.5 hover:bg-secondary-bg text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
+          className="lg:hidden p-1.5 hover:bg-slate-800 text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
           aria-label="Open navigation drawer"
         >
           <Menu className="h-5 w-5" />
@@ -197,7 +197,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="hidden md:flex items-center gap-1.5 text-xs text-text-secondary font-medium">
           {crumbs.map((crumb, idx) => (
             <React.Fragment key={`${idx}-${crumb.label}`}>
-              {idx > 0 && <ChevronRight className="h-3 w-3 text-text-secondary/60" />}
+              {idx > 0 && <ChevronRight className="h-3 w-3 text-slate-600" />}
               {idx < crumbs.length - 1 ? (
                 <Link to={crumb.path} className="hover:text-text-primary transition-colors">
                   {crumb.label}
@@ -220,13 +220,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-secondary pointer-events-none" />
             <input
               type="text"
-              placeholder="Search vehicles, clients, bookings..."
+              placeholder="Search OS records..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               onFocus={() => {
                 if (searchQuery) setIsSearching(true);
               }}
-              className="w-full h-9 pl-10 pr-8 bg-secondary-bg border border-border-custom rounded-xl text-xs text-text-primary placeholder:text-text-secondary outline-none focus:border-primary-accent focus:ring-2 focus:ring-primary-accent/20 transition-all duration-200"
+              className="w-full h-9 pl-10 pr-8 bg-secondary-bg border border-border-custom rounded-xl text-xs text-text-primary placeholder:text-text-secondary outline-none focus:border-primary-accent focus:ring-1 focus:ring-primary-accent transition-all duration-200"
             />
             {searchQuery && (
               <button
@@ -240,7 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Search Dropdown Results */}
           {isSearching && (
-            <div className="absolute right-0 mt-2 w-80 bg-card-bg border border-border-custom rounded-2xl shadow-pop overflow-hidden z-50 animate-rise">
+            <div className="absolute right-0 mt-2 w-80 bg-card-bg border border-border-custom rounded-2xl shadow-xl overflow-hidden z-50 animate-scale-in">
               <div className="px-4 py-2.5 bg-secondary-bg border-b border-border-custom flex items-center justify-between">
                 <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">OS Global Search</span>
                 <span className="text-[9px] text-primary-accent bg-blue-500/10 px-1.5 py-0.5 rounded font-mono">Debounced</span>
@@ -355,8 +355,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {isNotificationOpen && (
-            <div className="absolute right-0 mt-2 w-80 bg-card-bg border border-border-custom rounded-2xl shadow-pop overflow-hidden z-50 animate-rise">
-              <div className="px-4 py-3 bg-secondary-bg border-b border-border-custom flex items-center justify-between">
+            <div className="absolute right-0 mt-2 w-80 bg-card-bg border border-border-custom rounded-2xl shadow-xl overflow-hidden z-50 animate-scale-in">
+              <div className="px-4 py-3 bg-slate-900 border-b border-border-custom flex items-center justify-between">
                 <h3 className="text-xs font-bold text-text-primary">Notifications</h3>
                 {unreadCount > 0 && (
                   <button
@@ -367,7 +367,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
                 )}
               </div>
-              <div className="divide-y divide-border-custom max-h-[26rem] overflow-y-auto">
+              <div className="divide-y divide-border-custom max-h-64 overflow-y-auto">
                 {notifications.length === 0 && (
                   <p className="p-4 text-xs text-text-secondary text-center">You're all caught up.</p>
                 )}
@@ -402,7 +402,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {isProfileOpen && (
-            <div className="absolute right-0 mt-2 w-56 bg-card-bg border border-border-custom rounded-2xl shadow-pop overflow-hidden z-50 animate-rise">
+            <div className="absolute right-0 mt-2 w-56 bg-card-bg border border-border-custom rounded-2xl shadow-xl overflow-hidden z-50 animate-scale-in">
               <div className="p-4 border-b border-border-custom bg-secondary-bg/30">
                 <p className="text-xs text-text-secondary uppercase tracking-wider font-bold">Authenticated User</p>
                 <p className="text-xs font-medium text-text-primary truncate mt-0.5">{adminEmail}</p>

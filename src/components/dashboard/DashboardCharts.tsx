@@ -17,7 +17,7 @@ export const DonutChart: React.FC<DonutChartProps> = ({ data }) => {
   let accumulatedPercent = 0;
 
   return (
-    <div className="flex flex-col items-center justify-center gap-6 h-full min-h-[220px] w-full">
+    <div className="flex flex-col sm:flex-row items-center justify-around gap-6 h-full min-h-[220px]">
       {/* SVG Donut */}
       <div className="relative w-44 h-44 flex items-center justify-center shrink-0">
         <svg className="w-full h-full transform -rotate-90" viewBox="0 0 160 160">
@@ -27,7 +27,7 @@ export const DonutChart: React.FC<DonutChartProps> = ({ data }) => {
             cy="80"
             r={radius}
             fill="transparent"
-            style={{ stroke: "var(--secondary)" }}
+            stroke="#1E293B"
             strokeWidth={strokeWidth}
           />
           {/* Segments */}
@@ -65,19 +65,19 @@ export const DonutChart: React.FC<DonutChartProps> = ({ data }) => {
             {hoveredIdx !== null ? data[hoveredIdx].value : totalVal}
           </span>
           <span className="text-[10px] uppercase font-bold text-text-secondary tracking-wider">
-            {hoveredIdx !== null ? data[hoveredIdx].name : 'Total units'}
+            {hoveredIdx !== null ? data[hoveredIdx].name : 'Total cars'}
           </span>
         </div>
       </div>
 
       {/* Legend Column */}
-      <div className="grid w-full max-w-[280px] grid-cols-1 gap-1.5">
+      <div className="flex flex-col gap-3 w-full sm:max-w-[160px]">
         {data.map((item, idx) => {
           const isHovered = hoveredIdx === idx;
           return (
             <div
               key={item.name}
-              className={`flex items-center justify-between gap-4 px-2.5 py-1.5 rounded-xl transition-all duration-200 ${isHovered ? 'bg-secondary-bg text-text-primary' : 'text-text-secondary'}`}
+              className={`flex items-center justify-between p-1.5 rounded-xl transition-all duration-200 ${isHovered ? 'bg-slate-800 text-text-primary' : 'text-text-secondary'}`}
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
             >
@@ -146,8 +146,8 @@ export const LineChart: React.FC<LineChartProps> = ({ data }) => {
       <svg className="w-full h-full overflow-visible" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">
         <defs>
           <linearGradient id="lineAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#6c47ff" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#6c47ff" stopOpacity="0.0" />
+            <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.0" />
           </linearGradient>
         </defs>
 
@@ -162,14 +162,14 @@ export const LineChart: React.FC<LineChartProps> = ({ data }) => {
                 y1={y}
                 x2={width - paddingX}
                 y2={y}
-                style={{ stroke: "var(--border)" }}
+                stroke="#334155"
                 strokeWidth="1"
                 strokeDasharray="4 4"
               />
               <text
                 x={paddingX - 10}
                 y={y + 4}
-                style={{ fill: "var(--muted-foreground)" }}
+                fill="#94A3B8"
                 fontSize="10"
                 textAnchor="end"
                 className="font-bold"
@@ -188,7 +188,7 @@ export const LineChart: React.FC<LineChartProps> = ({ data }) => {
           <path
             d={pathD}
             fill="none"
-            stroke="#7c5cff"
+            stroke="#3B82F6"
             strokeWidth="2.5"
             strokeLinecap="round"
             className="transition-all duration-300"
@@ -202,7 +202,7 @@ export const LineChart: React.FC<LineChartProps> = ({ data }) => {
             y1={paddingY}
             x2={points[hoveredIdx].x}
             y2={height - paddingY}
-            style={{ stroke: "var(--border)" }}
+            stroke="#334155"
             strokeWidth="1.5"
           />
         )}
@@ -216,8 +216,8 @@ export const LineChart: React.FC<LineChartProps> = ({ data }) => {
               cx={pt.x}
               cy={pt.y}
               r={isHovered ? 6 : 4}
-              fill={isHovered ? '#ec4899' : '#7c5cff'}
-              style={{ stroke: "var(--card)" }}
+              fill={isHovered ? '#FFFFFF' : '#3B82F6'}
+              stroke="#0F172A"
               strokeWidth={isHovered ? 3 : 2}
               className="cursor-pointer transition-all duration-200"
               onMouseEnter={() => setHoveredIdx(idx)}
@@ -242,7 +242,7 @@ export const LineChart: React.FC<LineChartProps> = ({ data }) => {
               key={idx}
               x={pt.x}
               y={height - 8}
-              style={{ fill: "var(--muted-foreground)" }}
+              fill="#94A3B8"
               fontSize="10"
               textAnchor="middle"
               className="font-semibold"
@@ -256,7 +256,7 @@ export const LineChart: React.FC<LineChartProps> = ({ data }) => {
       {/* Floating HTML Tooltip */}
       {hoveredIdx !== null && (
         <div
-          className="absolute bg-card-bg border border-border-custom px-3 py-2 rounded-xl text-left shadow-xl pointer-events-none z-10 animate-fade-in text-xs"
+          className="absolute bg-slate-900 border border-border-custom px-3 py-2 rounded-xl text-left shadow-xl pointer-events-none z-10 animate-fade-in text-xs"
           style={{
             left: `${(points[hoveredIdx].x / width) * 100}%`,
             top: `${(points[hoveredIdx].y / height) * 100 - 25}%`,
@@ -300,12 +300,12 @@ export const BarChart: React.FC<BarChartProps> = ({ data }) => {
       <svg className="w-full h-full overflow-visible" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">
         <defs>
           <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#6c47ff" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#6c47ff" stopOpacity="0.3" />
+            <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.3" />
           </linearGradient>
           <linearGradient id="barGradHover" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#a855f7" stopOpacity="1" />
-            <stop offset="100%" stopColor="#6c47ff" stopOpacity="0.5" />
+            <stop offset="0%" stopColor="#60A5FA" stopOpacity="1" />
+            <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.5" />
           </linearGradient>
         </defs>
 
@@ -320,14 +320,14 @@ export const BarChart: React.FC<BarChartProps> = ({ data }) => {
                 y1={y}
                 x2={width - paddingX}
                 y2={y}
-                style={{ stroke: "var(--border)" }}
+                stroke="#334155"
                 strokeWidth="1"
                 strokeDasharray="4 4"
               />
               <text
                 x={paddingX - 10}
                 y={y + 4}
-                style={{ fill: "var(--muted-foreground)" }}
+                fill="#94A3B8"
                 fontSize="10"
                 textAnchor="end"
                 className="font-bold"
@@ -362,7 +362,7 @@ export const BarChart: React.FC<BarChartProps> = ({ data }) => {
               <text
                 x={x + barWidth / 2}
                 y={height - 8}
-                style={{ fill: "var(--muted-foreground)" }}
+                fill="#94A3B8"
                 fontSize="10"
                 textAnchor="middle"
                 className="font-semibold"
@@ -377,7 +377,7 @@ export const BarChart: React.FC<BarChartProps> = ({ data }) => {
       {/* Floating HTML Tooltip */}
       {hoveredIdx !== null && (
         <div
-          className="absolute bg-card-bg border border-border-custom px-3 py-2 rounded-xl text-left shadow-xl pointer-events-none z-10 animate-fade-in text-xs"
+          className="absolute bg-slate-900 border border-border-custom px-3 py-2 rounded-xl text-left shadow-xl pointer-events-none z-10 animate-fade-in text-xs"
           style={{
             left: `${((paddingX + hoveredIdx * barSpacing + barSpacing / 2) / width) * 100}%`,
             top: `${((height - paddingY - (data[hoveredIdx].count / maxVal) * chartHeight) / height) * 100 - 15}%`,
