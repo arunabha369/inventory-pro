@@ -45,7 +45,7 @@ SELECT c.id, 'SW26'||lpad(dense_rank() over (order by c.model)::text,2,'0')||lpa
 FROM public.cars c JOIN m ON m.model = c.model, generate_series(1, m.n) g;
 
 INSERT INTO public.vehicle_stock_history (vehicle_id, action, quantity, reason, notes, created_at)
-SELECT vehicle_id, 'add', count(*), 'Purchase', 'Opening stock from supplier', min(created_at) FROM public.vehicle_chassis GROUP BY vehicle_id;
+SELECT vehicle_id, 'Stock Increase', count(*), 'Purchase', 'Opening stock from supplier', min(created_at) FROM public.vehicle_chassis GROUP BY vehicle_id;
 
 -- clients
 CREATE TEMP TABLE names(i int, f text, l text, city text);
@@ -119,7 +119,7 @@ FROM generate_series(1,9) g;
 -- parts bills
 INSERT INTO public.parts_bills (bill_number, client_id, customer_name, customer_phone, bill_type, vehicle_details, bill_date, items, total_amount, discount_amount, final_amount, due_date)
 SELECT 'PB-'||lpad(row_number() over ()::text,4,'0'), id, first_name||' '||last_name, phone, 'Parts', chassis_number, delivery_date + 30,
-  '[{"name":"Brake shoe set","quantity":1,"price":650},{"name":"Controller service","quantity":1,"price":400}]'::jsonb, 1050, 0, 1050, delivery_date + 45
+  '[{"description":"Brake shoe set","quantity":1,"unit_price":650,"amount":650},{"description":"Controller service","quantity":1,"unit_price":400,"amount":400}]'::jsonb, 1050, 0, 1050, delivery_date + 45
 FROM public.clients WHERE status = 'Delivered' LIMIT 4;
 
 INSERT INTO public.activities (type, message, timestamp)

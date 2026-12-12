@@ -174,17 +174,29 @@ export const partService = {
 
 const BATTERY_SELECT = '*, vehicle_chassis ( chassis_number ), clients ( first_name, last_name )';
 
+// Only real columns may go to the batteries table. The form's state also holds
+// joined display fields (chassis_number, client_name) and row metadata.
+const BATTERY_COLUMNS = [
+  'serial_number', 'battery_type', 'brand', 'model', 'voltage', 'capacity_ah', 'cost_price', 'selling_price', 'status',
+  'chassis_id', 'client_id', 'purchase_date', 'fitted_date', 'warranty_months', 'supplier', 'notes'
+] as const;
+const batteryRow = (input: Partial<BatteryInput>) => {
+  const out: Record<string, unknown> = {};
+  for (const k of BATTERY_COLUMNS) if (k in input) out[k] = (input as Record<string, unknown>)[k];
+  return clean(out);
+};
+
 export const batteryService = {
   list: async (): Promise<Battery[]> =>
     ((await must(supabase.from('batteries').select(BATTERY_SELECT).order('created_at', { ascending: false }))) || []).map(toBattery),
 
   create: async (input: BatteryInput): Promise<Battery> =>
-    toBattery(await must(supabase.from('batteries').insert([clean(input)]).select(BATTERY_SELECT).single())),
+    toBattery(await must(supabase.from('batteries').insert([batteryRow(input)]).select(BATTERY_SELECT).single())),
 
   update: async (id: string, input: Partial<BatteryInput>): Promise<Battery> =>
     toBattery(
       await must(
-        supabase.from('batteries').update({ ...clean(input), updated_at: new Date().toISOString() }).eq('id', id).select(BATTERY_SELECT).single()
+        supabase.from('batteries').update({ ...batteryRow(input), updated_at: new Date().toISOString() }).eq('id', id).select(BATTERY_SELECT).single()
       )
     ),
 

@@ -234,11 +234,16 @@ export const Clients: React.FC = () => {
     toast.success('Filters cleared');
   };
 
+  // The vehicle a client bought comes first, then the ones they are interested in.
   const getCarNamesForClient = (client: Client): string[] => {
-    if (!allCars || !client.interested_car_ids?.length) return [];
-    return (allCars || [])
-      .filter(car => client.interested_car_ids!.includes(car.id))
+    if (!allCars) return [];
+    const ids = [client.purchased_car_id, ...(client.interested_car_ids || [])].filter((id): id is string => !!id);
+    if (!ids.length) return [];
+    const names = ids
+      .map(id => allCars.find(car => car.id === id))
+      .filter((car): car is NonNullable<typeof car> => !!car)
       .map(car => `${car.brand} ${car.model}`);
+    return Array.from(new Set(names));
   };
 
   return (

@@ -28,6 +28,8 @@
   --chart-3: #40a02b;
   --chart-4: #fe640b;
   --chart-5: #dc8a78;
+  --series-1: #8839ef;
+  --series-2: #04a5e5;
   --sidebar: #e6e9ef;
   --sidebar-foreground: #4c4f69;
   --sidebar-primary: #8839ef;
@@ -75,6 +77,8 @@
   --sidebar-accent-foreground: #1e1e2e;
   --sidebar-border: #45475a;
   --sidebar-ring: #cba6f7;
+  --series-1: #cba6f7;
+  --series-2: #89dceb;
 }
 
 @theme {
